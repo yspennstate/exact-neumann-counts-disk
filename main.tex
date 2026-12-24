@@ -116,7 +116,7 @@ Section~\ref{sec:array} describes a disk-shaped array of resonators in which the
 
 \subsection*{Method} That the zeros of a Bessel function in its order are eigenvalues of a Jacobi matrix is known~\cite{SS13}; it is used in~\cite[Remark~4.5]{Bau26}, and Speciel~\cite{Spe26} gives a short proof of the Dirichlet inequality in this way. The asymptotic position of such zeros is classical~\cite[\S10.21(xiv)]{DLMF}. For the Robin condition two entries of the matrix are modified. Lemmas~\ref{lem:spectrum} and~\ref{lem:trace} are the Robin versions of~\cite[Remark~4.5]{Bau26} and of the second proof given there of the Dirichlet sum rule, by Parseval's identity, and counting along the curves is also how Baur proves the Dirichlet formula. A commutator identity expresses the derivative of each eigenvalue in $x$ through a single component of its eigenvector, and shows that $\sigma_m'(x)>0$ whenever $\sigma_m(x)$ is an integer. So each curve passes every integer at most once, upwards, although it need not be monotone, and counting the passages gives~\eqref{eq:disk}. For $h=0$ these steps are carried out in~\cite{BauII}. Theorem~\ref{thm:magnetic} is proved in the same way with a matrix of order $j+1$ built from Charlier polynomials. Section~\ref{sec:disk} treats the disk, Section~\ref{sec:mag} the magnetic field, Section~\ref{sec:balls} balls, and Section~\ref{sec:open} lists open problems.
 
-\subsection*{Notation} Eigenvalues are counted with multiplicity, $\Nl$ counts those strictly below the given level, and the zeros $\sigma_m$ and $\beta_m$ are numbered in decreasing order. In the proofs $a$ is the argument of the Bessel functions while it varies, and $x$ is its final value $R\sqrt\mu$. All symbols are listed in the table at the end.
+\subsection*{Notation} Eigenvalues are counted with multiplicity, $\Nl$ counts those strictly below the given level, and the zeros $\sigma_m$ and $\beta_m$ are numbered in decreasing order. In the proofs $a$ is the argument of the Bessel functions while it varies, and $x$ is its final value $R\sqrt\mu$. The main symbols are listed in the table at the end.
 
 \section{The disk}\label{sec:disk}
 
@@ -205,9 +205,9 @@ The curves $\sigma_m$ are followed from $0$ to $x$ and the integers which they p
 \[
 \int_0^R\Bigl(f'^2+\frac{n^2}{r^2}f^2\Bigr)r\,dr+\gamma f(R)^2=\int_0^R\Bigl(f'-\frac{nf}{r}\Bigr)^2r\,dr+(n+\gamma)f(R)^2.
 \]
-It is positive for $f\ne0$ if $n+\gamma>0$, it is not positive for $f=r^n$ if $n+\gamma\le0$, and it is positive when $f\ne0$ and $f(R)=0$. So the angular momentum $l$ has exactly one eigenvalue which is not positive if $|l|\le-\gamma$, and none otherwise. Let $E$ be the number of $l\in\Z$ with $|l|\le-\gamma$. For a positive eigenvalue $a^2/R^2$ one has $f(r)=J_{|l|}(ar/R)$ and $aJ'_{|l|}(a)+\gamma J_{|l|}(a)=0$. As $J_{-n}=(-1)^nJ_n$, the condition is $aJ'_l(a)+\gamma J_l(a)=0$, which by Lemma~\ref{lem:spectrum} means $l=\sigma_m(a)$ for exactly one $m$. Therefore
+It is positive for $f\ne0$ if $n+\gamma>0$, it is not positive for $f=r^n$ if $n+\gamma\le0$, and it is positive when $f\ne0$ and $f(R)=0$. So the angular momentum $l$ has exactly one eigenvalue which is not positive if $|l|\le-\gamma$, and none otherwise. Let $N_-$ be the number of $l\in\Z$ with $|l|\le-\gamma$. For a positive eigenvalue $a^2/R^2$ one has $f(r)=J_{|l|}(ar/R)$ and $aJ'_{|l|}(a)+\gamma J_{|l|}(a)=0$. As $J_{-n}=(-1)^nJ_n$, the condition is $aJ'_l(a)+\gamma J_l(a)=0$, which by Lemma~\ref{lem:spectrum} means $l=\sigma_m(a)$ for exactly one $m$. Therefore
 \begin{equation}\label{eq:passages}
-\Nl(\mu)=E+\sum_{m\ge1}\#\{a\in(0,x):\sigma_m(a)\in\Z\}.
+\Nl(\mu)=N_-+\sum_{m\ge1}\#\{a\in(0,x):\sigma_m(a)\in\Z\}.
 \end{equation}
 Let $k\in\Z$. By Lemma~\ref{lem:integer}, $\sigma_m-k$ has a positive derivative at each of its zeros in $(0,\infty)$; hence it has at most one zero there, and changes from negative to positive at it.
 
@@ -397,7 +397,7 @@ Propositions~\ref{prop:lower} and~\ref{prop:upper} together give the exact range
 The inequality $-\sqrt{2j+1}\le\gamma$ of Theorem~\ref{thm:magnetic} is close to the truth for high levels, and there the two ends of the exact range become symmetric.
 
 \begin{prop}\label{prop:size}\df{cstar}
-Put $\ell(x)=e^{-x^2/2}\big/\int_{-\infty}^xe^{-y^2/2}\,dy$. The function $x+2\ell(x)$ has exactly one critical point $x_*$, which is its minimum, and the minimum is $c_*=x_*+2\ell(x_*)=\sqrt{x_*^2+2}$. With $b_*=\frac23\,\ell(x_*)\bigl(\ell(x_*)(1-x_*^2)-x_*^3\bigr)$, as $j\to\infty$,
+Put $\zeta(x)=e^{-x^2/2}\big/\int_{-\infty}^xe^{-y^2/2}\,dy$. The function $x+2\zeta(x)$ has exactly one critical point $x_*$, which is its minimum, and the minimum is $c_*=x_*+2\zeta(x_*)=\sqrt{x_*^2+2}$. With $b_*=\frac23\,\zeta(x_*)\bigl(\zeta(x_*)(1-x_*^2)-x_*^3\bigr)$, as $j\to\infty$,
 \begin{equation}\label{eq:size}
 \tau_j=c_*\sqrt{j+1}-b_*+O(j^{-1/2}),\qquad\rho_j=c_*\sqrt{j+1}+b_*+O(j^{-1/2}).
 \end{equation}
@@ -405,7 +405,7 @@ Numerically $x_*\approx0.5506$, $c_*\approx1.5176$ and $b_*\approx0.0548$. Conse
 \end{prop}
 
 \begin{proof}
-If $\Phi$ is the standard normal distribution function, then $\ell=\Phi'/\Phi$, $\ell'=-\ell(x+\ell)$ and $\ell(-x)$ is the hazard rate of the normal law. Sampford's inequalities~\cite{Sam53}, which include the strict convexity of the hazard rate, give that $\ell(x)\bigl(x+\ell(x)\bigr)$ decreases strictly from $1$ to $0$. Hence $(x+2\ell)'=1-2\ell(x+\ell)$ increases strictly from $-1$ to $1$. At its zero $2\ell^2+2x_*\ell-1=0$, so $2\ell=\sqrt{x_*^2+2}-x_*$, which gives the value of $c_*$.
+If $\Phi$ is the standard normal distribution function, then $\zeta=\Phi'/\Phi$, $\zeta'=-\zeta(x+\zeta)$ and $\zeta(-x)$ is the hazard rate of the normal law. Sampford's inequalities~\cite{Sam53}, which include the strict convexity of the hazard rate, give that $\zeta(x)\bigl(x+\zeta(x)\bigr)$ decreases strictly from $1$ to $0$. Hence $(x+2\zeta)'=1-2\zeta(x+\zeta)$ increases strictly from $-1$ to $1$. At its zero $2\zeta^2+2x_*\zeta-1=0$, so $2\zeta=\sqrt{x_*^2+2}-x_*$, which gives the value of $c_*$.
 
 Let $a=j+1$, $g_a(s)=s^{a-1}e^{-s}/(a-1)!$ and $G_a(s)=\int_0^sg_a$. By~\cite[(8.5.1)]{DLMF}, ${}_1F_1(1;a+1;s)=a\,e^ss^{-a}\int_0^st^{a-1}e^{-t}\,dt$, and $e^{-s}s_j(s)=1-G_a(s)$. Therefore
 \[
@@ -428,13 +428,13 @@ G_a(s)&=\Phi(x)-\Phi'(x)\,\frac{x^2-1}{3\sqrt a}+O(a^{-1}),
 \end{align*}
 and therefore
 \[
-w_{j+1}(s)=\sqrt a\,\bigl(x+2\ell(x)\bigr)+\tfrac23\,\ell(x)\bigl(x^3+\ell(x)(x^2-1)\bigr)+O(a^{-1/2}).
+w_{j+1}(s)=\sqrt a\,\bigl(x+2\zeta(x)\bigr)+\tfrac23\,\zeta(x)\bigl(x^3+\zeta(x)(x^2-1)\bigr)+O(a^{-1/2}).
 \]
 The same expansions at $-x$ give
 \[
-F_j(a-x\sqrt a)=\sqrt a\,\bigl(x+2\ell(x)\bigr)-\tfrac23\,\ell(x)\bigl(x^3+\ell(x)(x^2-1)\bigr)+O(a^{-1/2}).
+F_j(a-x\sqrt a)=\sqrt a\,\bigl(x+2\zeta(x)\bigr)-\tfrac23\,\zeta(x)\bigl(x^3+\zeta(x)(x^2-1)\bigr)+O(a^{-1/2}).
 \]
-Take $K>c_*+1$. The leading term $x+2\ell(x)$ has a non-degenerate minimum at $x_*$, so the minimum of each right side over $|x|\le K$ is its value at $x_*$ up to $O(a^{-1/2})$. This proves~\eqref{eq:size}.
+Take $K>c_*+1$. The leading term $x+2\zeta(x)$ has a non-degenerate minimum at $x_*$, so the minimum of each right side over $|x|\le K$ is its value at $x_*$ up to $O(a^{-1/2})$. This proves~\eqref{eq:size}.
 
 Finally, by Propositions~\ref{prop:lower} and~\ref{prop:upper}, the equality holds for every $R>0$ if and only if $-hR\le w_{j+1}(s)$ and $hR<F_j(s)$ for all $s>0$, where $s=BR^2/2$, that is, $R=\sqrt{2s/B}$. The bounds above show that $\min_{s>0}w_{j+1}(s)/\sqrt s$ and $\min_{s>0}F_j(s)/\sqrt s$ are attained where $|s-a|\le K\sqrt a$ and tend to $c_*$.
 \end{proof}
@@ -522,7 +522,7 @@ Four programs compare both sides of the formulas numerically: \texttt{check\_dis
 The method of Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a broader research project on AI proving mathematical problems. Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. Separate instances of Claude Sonnet models, which had not seen the reasoning behind the proofs, refereed the proofs of Theorems~\ref{thm:disk}, \ref{thm:magnetic} and \ref{thm:balls} and of Propositions~\ref{prop:lower} and~\ref{prop:upper}. The work grew out of notes on P\'olya's conjecture by a Claude Fable 5.2 agent, which had the Jacobi matrix and the commutator identity in the Dirichlet case. The formulas for $h=0$ were conjectured by Baur~\cite{Bau26} and are proved in~\cite{BauII}. The Jacobi matrix realisation of zeros in the order is that of \cite{SS13,Bau26}, and the case $j=0$, $\gamma=0$ of Theorem~\ref{thm:magnetic} is due to \cite{FFGKS25}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+This paper is part of a broader research project on AI proving mathematical problems. Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. Separate instances of Claude Sonnet models, which had not seen the reasoning behind the proofs, refereed the proofs of Theorems~\ref{thm:disk}, \ref{thm:magnetic} and \ref{thm:balls} and of Propositions~\ref{prop:lower}, \ref{prop:upper} and~\ref{prop:size}. The work grew out of notes on P\'olya's conjecture by a Claude Fable 5.2 agent, which had the Jacobi matrix and the commutator identity in the Dirichlet case. The formulas for $h=0$ were conjectured by Baur~\cite{Bau26} and are proved in~\cite{BauII}. The Jacobi matrix realisation of zeros in the order is that of \cite{SS13,Bau26}, and the case $j=0$, $\gamma=0$ of Theorem~\ref{thm:magnetic} is due to \cite{FFGKS25}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
 
 \appendix
 \section{Table of notation}\label{sec:notation}
@@ -548,7 +548,7 @@ $\ceil t$, $\{t\}$ & ceiling and fractional part & 1--4 & \at{ceil}\\
 $x$ & $R\sqrt\mu$ & 1--4 & \at{x}\\
 $\sigma_m(x)$ & zeros of $xJ'_\nu(x)+hRJ_\nu(x)$ in $\nu$, decreasing (Section~4: those of the ball expression above $c$) & 1, 2, 4 & \at{sigma}\\
 $B$, $A$, $\mu_n(B)$, $\varphi$ & field, potential, magnetic eigenvalues, $BR^2/2$ & 1, 3 & \at{field}\\
-$\gamma$, $h$ & Robin coefficient $h$ and $\gamma=hR$ & 1--4 & \at{gamma}, \at{field}\\
+$\gamma$, $h$ & Robin coefficient $h$ and $\gamma=hR$ & 1--4 & \at{gamma}\\
 $\Nl(\mu,B)$ & number of magnetic eigenvalues below $\mu$ & 1, 3 & \at{field}\\
 $E$ & the level $(2j+1)B$ & 3 & \at{hk}\\
 $Q_j(\beta,z)$ & Laguerre combination~\eqref{eq:Q} & 1, 3 & \at{Q}\\
@@ -558,7 +558,7 @@ $\mathcal H$, $T$, $N$, $J(a)$ & space, shift, diagonal and Jacobi matrix & 2 & 
 $\nu_j(a)$, $\psi_j(a)$ & eigenvalues and unit eigenvectors of $J(a)$ & 2 & \at{nu}\\
 $M(z)$ & matrix of order $j+1$ & 3 & \at{M}\\
 $w_n(s)$, $\tau_j$ & logarithmic derivative of the radial solution for $k=-n$; minimum of $w_{j+1}$ & 3 & \at{w}\\
-$\ell(x)$, $c_*$, $b_*$ & normal density over distribution function; constants in the size of the exact range & 3 & \at{cstar}\\
+$\zeta(x)$, $c_*$, $b_*$ & normal density over distribution function; constants in the size of the exact range & 3 & \at{cstar}\\
 $F_j(z)$, $\rho_j$ & function which decides the upper end of the range, and its minimum & 3 & \at{F}\\
 $h_k$, $V_k$ & radial operators and potentials & 3 & \at{hk}\\
 $q_\nu$, $\lambda_k(\nu)$ & radial form and its eigenvalues & 4 & \at{q}\\
@@ -595,7 +595,7 @@ $E_j$, $n_{\mathrm s}$ & level $j$ of the square lattice and number of sites & 5
 \bibitem{SS13} F.~\v{S}tampach and P.~\v{S}\v{t}ov\'\i\v{c}ek, The characteristic function for Jacobi matrices with applications, \emph{Linear Algebra Appl.} \textbf{438} (2013), 4130--4155, \doi{10.1016/j.laa.2013.01.021}.
 \bibitem{TW26} Q.~Tang and Z.~Wang, Strict Neumann P\'olya inequality for simply connected planar Lipschitz domains, preprint, 2026, arXiv:2612.14211.
 \bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain: the method, with a worked example}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
-\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026, \doi{10.5281/zenodo.24150837}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \doi{10.5281/zenodo.24150837}.
 \bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
 \end{thebibliography}
 

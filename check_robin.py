@@ -58,6 +58,21 @@ def formula(j, B, R, gamma):
     return sum(math.ceil(b[m]) + m for m in range(j + 1))
 
 
+def formula_positive(j, B, R, gamma):
+    """gamma > 0: the last curve counts only the integers k >= -j."""
+    b = betas(j, B * R * R / 2, gamma)
+    return sum(math.ceil(b[m]) + m for m in range(j)) + max(0, math.ceil(b[j]) + j)
+
+
+def upper_end(j):
+    """min over z of F_j(z) = j+1+z - 2z s_{j-1}(z)/s_j(z), and a point where it is attained."""
+    def F(z):
+        s = [sum(z ** n / math.factorial(n) for n in range(i + 1)) for i in (j - 1, j)]
+        return j + 1 + z - 2 * z * s[0] / s[1]
+    z = min((0.001 * i for i in range(1, 20001)), key=F)
+    return F(z), z
+
+
 if __name__ == "__main__":
     B = 2.0                                  # so that phi = R^2
     bad = cases = 0
@@ -78,3 +93,19 @@ if __name__ == "__main__":
     R = math.sqrt(0.07)
     for j, gamma in ((0, 3.0), (0, -1.5), (1, -2.0), (2, -3.0)):   # outside the range
         print("gamma=%g j=%d phi=0.07: direct %d, formula %d" % (gamma, j, direct(j, B, R, gamma), formula(j, B, R, gamma)))
+    bad = cases = 0
+    for j in (0, 1, 2, 4):                    # positive gamma, beyond the range of the theorem
+        for gamma in (0.5, 1.5, 2.0, 2.5, 3.0, 4.5, 7.0):
+            for phi in (0.07, 0.9, 3.3):
+                R = math.sqrt(phi)
+                x, y = direct(j, B, R, gamma), formula_positive(j, B, R, gamma)
+                cases += 1
+                if x != y:
+                    bad += 1
+                    print("mismatch: j=%d gamma=%g phi=%g direct=%d formula=%d" % (j, gamma, phi, x, y))
+    print("gamma > 0: cases %d mismatches %d" % (cases, bad))
+    for j in (1, 2, 3, 4):                    # either side of the exact upper end
+        theta, z = upper_end(j)
+        R = math.sqrt(z)                      # B = 2, so phi = R^2 = z
+        got = [direct(j, B, R, g) - formula(j, B, R, g) for g in (theta - 0.01, theta + 0.01)]
+        print("j=%d theta=%.4f at phi=%.3f: direct - formula = %d, %d, expected 0, 1" % (j, theta, z, got[0], got[1]))

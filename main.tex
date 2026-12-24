@@ -83,7 +83,7 @@ Let $j\ge0$ and $-\sqrt{2j+1}\le\gamma\le1$. For every $z>0$ the polynomial $\be
 In particular $(j+1)\varphi-\gamma\le\Nl((2j+1)B,B)<(j+1)(\varphi+1)-\gamma$, with equality on the left if and only if all $\beta_m(\varphi)$ are integers.
 \end{thm}
 
-For $\gamma=0$ this is Conjecture~6.4 of~\cite{Bau26}, proved in~\cite[Theorem~1.3]{BauII}. For $j=0$ one has $\beta_1(z)=z-\gamma$, so that exactly $\ceil{\varphi-\gamma}$ eigenvalues lie below $B$. For $\gamma=0$ this is contained in Theorem~1.1 of Fournais, Frank, Goffeng, Kachmar and Sundqvist~\cite{FFGKS25}, which treats all radially nonincreasing fields; the same paper bounds the number of eigenvalues from below for general domains with Robin conditions. For the Dirichlet problem with a magnetic field, P\'olya's inequality has to be modified~\cite{FLW09}. For $j=0$ the range is $-1\le\gamma\le1$, and it cannot be enlarged: the right side of~\eqref{eq:magnetic} is $\ceil{\varphi-\gamma}$, which for small $\varphi$ is negative if $\gamma>1$ and smaller than the true count if $\gamma<-1$. Propositions~\ref{prop:lower} and~\ref{prop:upper} determine the exact range for every $j$; for $j=1$ it is $-\tau_1\le\gamma<2\sqrt2-1$, where $\tau_1$ is about $1.768$.
+For $\gamma=0$ this is Conjecture~6.4 of~\cite{Bau26}, proved in~\cite[Theorem~1.3]{BauII}. For $j=0$ one has $\beta_1(z)=z-\gamma$, so that exactly $\ceil{\varphi-\gamma}$ eigenvalues lie below $B$. For $\gamma=0$ this is contained in Theorem~1.1 of Fournais, Frank, Goffeng, Kachmar and Sundqvist~\cite{FFGKS25}, which treats all radially nonincreasing fields; the same paper bounds the number of eigenvalues from below for general domains with Robin conditions. For the Dirichlet problem with a magnetic field, P\'olya's inequality has to be modified~\cite{FLW09}. For $j=0$ the range is $-1\le\gamma\le1$, and it cannot be enlarged: the right side of~\eqref{eq:magnetic} is $\ceil{\varphi-\gamma}$, which for small $\varphi$ is negative if $\gamma>1$ and smaller than the true count if $\gamma<-1$. Propositions~\ref{prop:lower} and~\ref{prop:upper} determine the exact range for every $j$; for $j=1$ it is $-\tau_1\le\gamma<2\sqrt2-1$, where $\tau_1$ is about $1.768$. For large $j$ both ends are $c_*\sqrt{j+1}+O(1)$ in absolute value with $c_*\approx1.5176$ (Proposition~\ref{prop:size}).
 
 For $j=1$ the zeros are explicit, $Q_1(\beta,z)=0$ being a quadratic equation:
 \[
@@ -394,6 +394,51 @@ The formula agrees with the first equality in~\eqref{eq:magnetic} exactly when $
 
 Propositions~\ref{prop:lower} and~\ref{prop:upper} together give the exact range of Theorem~\ref{thm:magnetic}: the first equality in~\eqref{eq:magnetic} holds for all $R,B>0$ if and only if $-\tau_j\le\gamma<\rho_j$ when $j\ge1$, and $-1\le\gamma\le1$ when $j=0$. In this range the second equality and the two bounds hold too, their proof using only the trace of $M(\varphi)$. For $j=1$ the upper end is $\rho_1=2\sqrt2-1$.
 
+The inequality $-\sqrt{2j+1}\le\gamma$ of Theorem~\ref{thm:magnetic} is close to the truth for high levels, and there the two ends of the exact range become symmetric.
+
+\begin{prop}\label{prop:size}\df{cstar}
+Put $\ell(x)=e^{-x^2/2}\big/\int_{-\infty}^xe^{-y^2/2}\,dy$. The function $x+2\ell(x)$ has exactly one critical point $x_*$, which is its minimum, and the minimum is $c_*=x_*+2\ell(x_*)=\sqrt{x_*^2+2}$. With $b_*=\frac23\,\ell(x_*)\bigl(\ell(x_*)(1-x_*^2)-x_*^3\bigr)$, as $j\to\infty$,
+\begin{equation}\label{eq:size}
+\tau_j=c_*\sqrt{j+1}-b_*+O(j^{-1/2}),\qquad\rho_j=c_*\sqrt{j+1}+b_*+O(j^{-1/2}).
+\end{equation}
+Numerically $x_*\approx0.5506$, $c_*\approx1.5176$ and $b_*\approx0.0548$. Consequently, if $B>0$ and $h\in\R$ are fixed with $|h|<c_*\sqrt{B/2}$, then for all large $j$ the first equality in~\eqref{eq:magnetic}, with $\gamma=hR$, holds for every $R>0$; if $|h|>c_*\sqrt{B/2}$, then for all large $j$ it fails for some $R$.
+\end{prop}
+
+\begin{proof}
+If $\Phi$ is the standard normal distribution function, then $\ell=\Phi'/\Phi$, $\ell'=-\ell(x+\ell)$ and $\ell(-x)$ is the hazard rate of the normal law. Sampford's inequalities~\cite{Sam53}, which include the strict convexity of the hazard rate, give that $\ell(x)\bigl(x+\ell(x)\bigr)$ decreases strictly from $1$ to $0$. Hence $(x+2\ell)'=1-2\ell(x+\ell)$ increases strictly from $-1$ to $1$. At its zero $2\ell^2+2x_*\ell-1=0$, so $2\ell=\sqrt{x_*^2+2}-x_*$, which gives the value of $c_*$.
+
+Let $a=j+1$, $g_a(s)=s^{a-1}e^{-s}/(a-1)!$ and $G_a(s)=\int_0^sg_a$. By~\cite[(8.5.1)]{DLMF}, ${}_1F_1(1;a+1;s)=a\,e^ss^{-a}\int_0^st^{a-1}e^{-t}\,dt$, and $e^{-s}s_j(s)=1-G_a(s)$. Therefore
+\[
+w_{j+1}(s)=s-a+\frac{2s\,g_a(s)}{G_a(s)},\qquad F_j(s)=a-s+\frac{2s\,g_a(s)}{1-G_a(s)}.
+\]
+For $0<s<a-1$,
+\[
+\frac{G_a(s)}{g_a(s)}=\int_0^s\Bigl(1-\frac us\Bigr)^{a-1}e^u\,du\le\frac s{a-1-s},
+\]
+so $w_{j+1}(s)\ge a-2-s$. For $s>a-1$,
+\[
+\frac{1-G_a(s)}{g_a(s)}=\int_0^\infty\Bigl(1+\frac us\Bigr)^{a-1}e^{-u}\,du\le\frac s{s-a+1},
+\]
+so $F_j(s)\ge s-a+2$. Also $w_{j+1}(s)\ge s-a$ and $F_j(s)\ge a-s$. Consequently, for every $K>0$, both functions are at least $K\sqrt a-2$ where $|s-a|\ge K\sqrt a$ and $a$ is large.
+
+Let now $s=a+x\sqrt a$ with $|x|\le K$. The Edgeworth expansion for a sum of $a$ independent exponential variables~\cite[Chs.~VI and~VII]{Pet75} gives, uniformly in $x$,
+\begin{align*}
+\sqrt a\,g_a(s)&=\Phi'(x)\Bigl(1+\frac{x^3-3x}{3\sqrt a}\Bigr)+O(a^{-1}),\\
+G_a(s)&=\Phi(x)-\Phi'(x)\,\frac{x^2-1}{3\sqrt a}+O(a^{-1}),
+\end{align*}
+and therefore
+\[
+w_{j+1}(s)=\sqrt a\,\bigl(x+2\ell(x)\bigr)+\tfrac23\,\ell(x)\bigl(x^3+\ell(x)(x^2-1)\bigr)+O(a^{-1/2}).
+\]
+The same expansions at $-x$ give
+\[
+F_j(a-x\sqrt a)=\sqrt a\,\bigl(x+2\ell(x)\bigr)-\tfrac23\,\ell(x)\bigl(x^3+\ell(x)(x^2-1)\bigr)+O(a^{-1/2}).
+\]
+Take $K>c_*+1$. The leading term $x+2\ell(x)$ has a non-degenerate minimum at $x_*$, so the minimum of each right side over $|x|\le K$ is its value at $x_*$ up to $O(a^{-1/2})$. This proves~\eqref{eq:size}.
+
+Finally, by Propositions~\ref{prop:lower} and~\ref{prop:upper}, the equality holds for every $R>0$ if and only if $-hR\le w_{j+1}(s)$ and $hR<F_j(s)$ for all $s>0$, where $s=BR^2/2$, that is, $R=\sqrt{2s/B}$. The bounds above show that $\min_{s>0}w_{j+1}(s)/\sqrt s$ and $\min_{s>0}F_j(s)/\sqrt s$ are attained where $|s-a|\le K\sqrt a$ and tend to $c_*$.
+\end{proof}
+
 \section{Balls with a Robin condition}\label{sec:balls}
 
 For a ball the degree $l$ of the spherical harmonic enters the radial operator through the single parameter $\nu=l+c$, where $c=(d-2)/2$. The radial eigenvalues increase with $\nu$, and Theorem~\ref{thm:balls} follows by following each of them up to the level $\mu$.
@@ -513,6 +558,7 @@ $\mathcal H$, $T$, $N$, $J(a)$ & space, shift, diagonal and Jacobi matrix & 2 & 
 $\nu_j(a)$, $\psi_j(a)$ & eigenvalues and unit eigenvectors of $J(a)$ & 2 & \at{nu}\\
 $M(z)$ & matrix of order $j+1$ & 3 & \at{M}\\
 $w_n(s)$, $\tau_j$ & logarithmic derivative of the radial solution for $k=-n$; minimum of $w_{j+1}$ & 3 & \at{w}\\
+$\ell(x)$, $c_*$, $b_*$ & normal density over distribution function; constants in the size of the exact range & 3 & \at{cstar}\\
 $F_j(z)$, $\rho_j$ & function which decides the upper end of the range, and its minimum & 3 & \at{F}\\
 $h_k$, $V_k$ & radial operators and potentials & 3 & \at{hk}\\
 $q_\nu$, $\lambda_k(\nu)$ & radial form and its eigenvalues & 4 & \at{q}\\
@@ -540,9 +586,11 @@ $E_j$, $n_{\mathrm s}$ & level $j$ of the square lattice and number of sites & 5
 \bibitem{Li26} Y.~Li, P\'olya's conjecture for the Neumann eigenvalues on Euclidean balls, preprint, 2026, arXiv:2607.25958.
 \bibitem{MGS95} V.~V. Moshchalkov, L.~Gielen, C.~Strunk, R.~Jonckheere, X.~Qiu, C.~Van Haesendonck and Y.~Bruynseraede, Effect of sample topology on the critical fields of mesoscopic superconductors, \emph{Nature} \textbf{373} (1995), 319--322, \doi{10.1038/373319a0}.
 \bibitem{Owe18} C.~Owens, A.~LaChapelle, B.~Saxberg, B.~M. Anderson, R.~Ma, J.~Simon and D.~I. Schuster, Quarter-flux Hofstadter lattice in a qubit-compatible microwave cavity array, \emph{Phys. Rev. A} \textbf{97} (2018), 013818, \doi{10.1103/PhysRevA.97.013818}.
+\bibitem{Pet75} V.~V. Petrov, \emph{Sums of Independent Random Variables}, Springer, Berlin, 1975, \doi{10.1007/978-3-642-65809-9}.
 \bibitem{Pol61} G.~P\'olya, On the eigenvalues of vibrating membranes, \emph{Proc. London Math. Soc. (3)} \textbf{11} (1961), 419--433, \doi{10.1112/plms/s3-11.1.419}.
 \bibitem{RB90} R.~Rammal and J.~Bellissard, An algebraic semi-classical approach to Bloch electrons in a magnetic field, \emph{J. Physique} \textbf{51} (1990), 1803--1830, \doi{10.1051/jphys:0199000510170180300}.
 \bibitem{Rou17} P.~Roushan, C.~Neill, A.~Megrant, Y.~Chen, R.~Babbush, R.~Barends, B.~Campbell, Z.~Chen, B.~Chiaro, A.~Dunsworth, A.~Fowler, E.~Jeffrey, J.~Kelly, E.~Lucero, J.~Mutus, P.~J.~J. O'Malley, M.~Neeley, C.~Quintana, D.~Sank, A.~Vainsencher, J.~Wenner, T.~White, E.~Kapit, H.~Neven and J.~Martinis, Chiral ground-state currents of interacting photons in a synthetic magnetic field, \emph{Nat. Phys.} \textbf{13} (2017), 146--151, \doi{10.1038/nphys3930}.
+\bibitem{Sam53} M.~R. Sampford, Some inequalities on Mill's ratio and related functions, \emph{Ann. Math. Statist.} \textbf{24} (1953), 130--132, \doi{10.1214/aoms/1177729093}.
 \bibitem{Spe26} R.~Speciel, The Bessel and Basel problems, preprint, 2026, arXiv:2612.31902.
 \bibitem{SS13} F.~\v{S}tampach and P.~\v{S}\v{t}ov\'\i\v{c}ek, The characteristic function for Jacobi matrices with applications, \emph{Linear Algebra Appl.} \textbf{438} (2013), 4130--4155, \doi{10.1016/j.laa.2013.01.021}.
 \bibitem{TW26} Q.~Tang and Z.~Wang, Strict Neumann P\'olya inequality for simply connected planar Lipschitz domains, preprint, 2026, arXiv:2612.14211.

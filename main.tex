@@ -112,6 +112,8 @@ Let $d\ge2$, $h\in\R$, $R,\mu>0$, and consider the Laplacian on $B_R^d$ with the
 
 The case $h=0$ is Conjecture~6.5. Theorem~\ref{thm:balls} only involves zeros above $c\ge0$, and it follows from the fact that the Robin eigenvalues increase with the angular momentum. Theorems~\ref{thm:disk} and~\ref{thm:magnetic} are different: their formulas involve all the zeros, including the negative ones, and the second equalities rest on a trace identity.
 
+Section~\ref{sec:array} describes a disk-shaped array of resonators in which the magnetic counts can be observed, with a computation for a discrete model.
+
 \subsection*{Method} That the zeros of a Bessel function in its order are eigenvalues of a Jacobi matrix is known~\cite{SS13}; it is used in~\cite[Remark~4.5]{Bau26}, and Speciel~\cite{Spe26} gives a short proof of the Dirichlet inequality in this way. The asymptotic position of such zeros is classical~\cite[\S10.21(xiv)]{DLMF}. For $J'_\nu$ the matrix has one modified entry. Lemmas~\ref{lem:spectrum} and~\ref{lem:trace} are the Neumann versions of~\cite[Remark~4.5]{Bau26} and of the second proof given there of the Dirichlet sum rule, by Parseval's identity, and counting along the curves is also how Baur proves the Dirichlet formula. A commutator identity expresses the derivative of each eigenvalue in $x$ through a single component of its eigenvector, and shows that $\sigma_m'(x)>0$ whenever $\sigma_m(x)$ is an integer. So each curve passes every integer at most once, upwards, although it need not be monotone, and counting the passages gives~\eqref{eq:disk}. Theorem~\ref{thm:magnetic} is proved in the same way with a matrix of order $j+1$ built from Charlier polynomials. Section~\ref{sec:disk} treats the disk, Section~\ref{sec:mag} the magnetic field, Section~\ref{sec:balls} balls, and Section~\ref{sec:open} lists open problems.
 
 \subsection*{Notation} Eigenvalues are counted with multiplicity, $\Nl$ counts those strictly below the given level, and the zeros $\sigma_m$ and $\beta_m$ are numbered in decreasing order. In the proofs $a$ is the argument of the Bessel functions while it varies, and $x$ is its final value $R\sqrt\mu$. All symbols are listed in the table at the end.
@@ -412,6 +414,30 @@ With the Dirichlet condition the same argument, with $\le$ in place of $<$, give
 \]
 \end{rem}
 
+\section{Counting resonances in a disk-shaped array}\label{sec:array}
+
+This section is not used in any proof. It describes a way to observe the counts of Theorem~\ref{thm:magnetic} with $\gamma=0$ and reports a finite computation for a discrete model.
+
+For $j=0$ the crossings can be seen by hand. The function $f(r)e^{im\theta}$ with $f(r)=r^me^{-Br^2/4}$, $m\ge0$, solves the equation at energy $B$, and $f'(r)=(m/r-Br/2)f(r)$. So the Robin condition at $r=R$ holds exactly when $\varphi=m+\gamma$, where $\varphi=BR^2/2$ is the number of flux quanta through the disk. One mode reaches the level $B$ each time one more quantum is added.
+
+\textbf{The array.} \df{array}Take the sites $x$ of the square lattice in a disk, and let
+\[
+\langle\psi,H\psi\rangle=\sum_{\{x,y\}}\bigl|\psi_x-e^{i\theta_{xy}}\psi_y\bigr|^2,
+\]
+the sum running over pairs of neighbouring sites of the disk, with the phases $\theta_{xy}$ of a uniform flux $b$ per plaquette. Resonators of frequency $\Omega+\omega\deg(x)$, coupled with amplitudes $-\omega e^{i\theta_{xy}}$, have the frequencies $\Omega+\omega\lambda$ with $\lambda$ an eigenvalue of $H$. Here $\deg(x)$ is the number of neighbours of $x$ in the disk, so the free boundary means that a resonator on the edge is tuned lower by $\omega$ for each missing neighbour. Synthetic magnetic fields for photons have been built in arrays of microwave cavities~\cite{Owe18} and of silicon ring resonators~\cite{HMF13}, and with adjustable phases in superconducting circuits~\cite{Rou17}. Near the bottom of the spectrum the Landau levels of the square lattice are at $E_j=(2j+1)b-(2j^2+2j+1)b^2/8+O(b^3)$~\cite{RB90}. The measurement is to count the resonances below $\Omega+\omega E_j$. The flux through the $n_{\mathrm s}$ sites of the array is $\varphi=bn_{\mathrm s}/(2\pi)$ quanta.
+
+\begin{figure}[ht]
+\centering
+\input{fig_array.tex}
+\caption{Left: the array of radius six lattice spacings, with $113$ sites, of which the $32$ black ones are on the edge. Right: the number of resonances below the level frequency for $j=0$ and $j=1$. The steps are the values for the disk given by Theorem~\ref{thm:magnetic} with $\gamma=0$. The dots are counts for the array, full for $j=0$ and open for $j=1$.}\label{fig:array}
+\end{figure}
+
+\textbf{What the model gives.} We computed the number of eigenvalues of $H$ below $E_j$, without the term $O(b^3)$, for the array of Figure~\ref{fig:array} at $\varphi=0.1,0.3,\dots,3.9$. For $j=0$ it equals $\ceil{\varphi}$ at all twenty values. For $j=1$ it agrees with the disk at fifteen. At $\varphi=0.9$, $2.7$, $2.9$, $3.5$ and $3.7$, each shortly before a jump of the formula, the array has one or two more. An extra frequency shift of $2\pi\gamma\omega/32$ on each edge resonator imitates the Robin term. With $\gamma=\pm1/2$ and $\varphi=0.25,0.75,\dots,4.75$ the count below $E_0$ equals $\ceil{\varphi-\gamma}$ at all ten values, but the count below $E_1$ agrees with the disk only at five or six of them.
+
+\textbf{What an experiment needs.} The flux per plaquette is small, about $\varphi/113$ of a quantum, and adjustable. At $\varphi=0.5$, $1.5$, $2.5$ and $3.5$ no eigenvalue is closer to $E_0$ than $0.024$, or closer to $E_1$ than $0.013$. So the linewidths and the random spread of the resonator frequencies have to be small compared with $0.024\omega$ and $0.013\omega$. A larger array does not help, because at a fixed flux these gaps are of order $\omega/n_{\mathrm s}$. A large flux does not help either, because the inner states then lie exponentially close to the level. The test is therefore one at small flux.
+
+The continuum operator also governs the onset of superconductivity in small samples, where transition lines have been measured~\cite{MGS95}. A transition line shows the lowest eigenvalue only, while in an array each eigenvalue is a separate resonance.
+
 \section{Open problems}\label{sec:open}
 
 \textbf{1. The second term.} By the two-term Weyl law, proved by Ivrii~\cite{Ivr80} for manifolds with boundary whose periodic billiard trajectories form a set of measure zero, as is the case for the disk, the remainder $\sum_m\{-\sigma_m(x)\}$ in~\eqref{eq:disk} equals $x/2+o(x)$ as $x\to\infty$. It is positive, and it has a positive infimum on bounded intervals, because it decreases between the jumps of $\Nl$ and $\Nl$ is continuous from the left. Hence it is at least $c_1x$ for all $x>0$, with some $c_1>0$. Find an explicit $c_1$, or derive the second term from~\eqref{eq:disk}. The terms with $m\ge x+1$ equal $1-m-\sigma_m(x)$, and the sum rule~\eqref{eq:sumrule} gives their total in terms of the others; so the question is how the fractional parts with $m<x+1$ are distributed.
@@ -425,7 +451,7 @@ With the Dirichlet condition the same argument, with $\le$ in place of $<$, give
 \textbf{5. Annuli.} For Neumann annuli, strict P\'olya inequalities were recently proved by Dai and Sun~\cite{DS26}. On a spherical shell the counting function is again given by zeros in the order. Is there a trace identity for those zeros which fixes the sign of the remainder? Lemma~\ref{lem:trace} uses the three-term recurrence of $J_\nu$, which the cross products arising on annuli do not satisfy.
 
 \section*{Acknowledgments}
-This work was done by several AI agents, instances of Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. Math Brain is described in~\cite{MathBrainPaper}.
+This work was done by several AI agents, instances of Claude (Anthropic). They were connected to Math Brain~\cite{MathBrainRepo} and worked together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory. In it the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. Math Brain is described in~\cite{MathBrainPaper}.
 
 \section*{Funding}
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711) and by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grants 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
@@ -434,38 +460,14 @@ The research presented in this paper was supported by the European Research Coun
 The author holds equity in Convex Nexus Capital and has a management role there. This entity is included in the funding declaration above.
 
 \section*{Code and data}
-Three programs compare both sides of the formulas numerically: \texttt{check\_disk\_and\_balls.py} for Theorems~\ref{thm:disk} and~\ref{thm:balls}, and \texttt{check\_counts.py} and \texttt{check\_robin.py} for Theorem~\ref{thm:magnetic}, the second with the Robin condition and the eigenvalues counted by shooting the radial equation. No proof depends on them. The research notes behind this paper were kept in Math Brain and are not public; its method is described at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}. The programs are in the repository
+Three programs compare both sides of the formulas numerically: \texttt{check\_disk\_and\_balls.py} for Theorems~\ref{thm:disk} and~\ref{thm:balls}, and \texttt{check\_counts.py} and \texttt{check\_robin.py} for Theorem~\ref{thm:magnetic}, the second with the Robin condition and the eigenvalues counted by shooting the radial equation. A fourth, \texttt{check\_array.py}, computes the numbers of Section~\ref{sec:array} and draws its figure. No proof depends on them. The method of Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}. The programs are in the repository
 \begin{center}\url{https://github.com/yspennstate/exact-neumann-counts-disk}.\end{center}
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a broader research project on AI proving mathematical problems. The AI agents Claude (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. Baur~\cite{Bau26} conjectured the disk formula and, for $\gamma=0$ and $h=0$, the formulas for the magnetic disk and for balls. The Jacobi matrix realisation of zeros in the order is that of \cite{SS13,Bau26}, and the case $j=0$, $\gamma=0$ of Theorem~\ref{thm:magnetic} is due to \cite{FFGKS25}. The author directed the work and decided on its dissemination. The author takes full responsibility for the content of the paper.
+This paper is part of a broader research project on AI proving mathematical problems. The AI agents Claude (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. Baur~\cite{Bau26} conjectured the disk formula and, for $\gamma=0$ and $h=0$, the formulas for the magnetic disk and for balls. The Jacobi matrix realisation of zeros in the order is that of \cite{SS13,Bau26}, and the case $j=0$, $\gamma=0$ of Theorem~\ref{thm:magnetic} is due to \cite{FFGKS25}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination. The author takes full responsibility for the content of this paper.
 
-\begin{thebibliography}{99}
-\bibitem{Bau26} M.~Baur, Exact eigenvalue counts for the disk, preprint, 2026, arXiv:2611.38739.
-\bibitem{DS26} G.~Dai and Y.~Sun, P\'olya's conjecture for Neumann eigenvalues of annuli, preprint, 2026, arXiv:2610.05146.
-\bibitem{DH93} M.~Dauge and B.~Helffer, Eigenvalues variation. I. Neumann problem for Sturm--Liouville operators, \emph{J. Differential Equations} \textbf{104} (1993), 243--262, \doi{10.1006/jdeq.1993.1071}.
-\bibitem{DLMF} F.~W.~J. Olver, A.~B. Olde Daalhuis, D.~W. Lozier, B.~I. Schneider, R.~F. Boisvert, C.~W. Clark, B.~R. Miller, B.~V. Saunders, H.~S. Cohl and M.~A. McClain (eds.), \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}, accessed December 2026.
-\bibitem{FLPS23} N.~Filonov, M.~Levitin, I.~Polterovich and D.~A. Sher, P\'olya's conjecture for Euclidean balls, \emph{Invent. Math.} \textbf{234} (2023), 129--169, \doi{10.1007/s00222-023-01198-1}.
-\bibitem{FLPS26} N.~Filonov, M.~Levitin, I.~Polterovich and D.~A. Sher, P\'olya's conjecture for higher-dimensional Neumann balls, preprint, 2026, arXiv:2607.29305.
-\bibitem{FFGKS25} S.~Fournais, R.~L. Frank, M.~Goffeng, A.~Kachmar and M.~Sundqvist, Counting negative eigenvalues for the magnetic Pauli operator, \emph{Duke Math. J.} \textbf{174} (2025), 313--353, \doi{10.1215/00127094-2024-0029}.
-\bibitem{FLW09} R.~L. Frank, M.~Loss and T.~Weidl, P\'olya's conjecture in the presence of a constant magnetic field, \emph{J. Eur. Math. Soc.} \textbf{11} (2009), 1365--1383, \doi{10.4171/JEMS/184}.
-\bibitem{HJLW26} X.~He, R.~Jiang, F.~Lin and Z.~Wang, New qualitative and quantitative estimates for Neumann eigenvalues toward P\'olya's conjecture, preprint, 2026, arXiv:2610.19455.
-\bibitem{Ivr80} V.~Ja. Ivrii, Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator on manifolds with boundary, \emph{Funct. Anal. Appl.} \textbf{14} (1980), 98--106, \doi{10.1007/BF01086550}.
-\bibitem{Kat95} T.~Kato, \emph{Perturbation Theory for Linear Operators}, Classics in Mathematics, Springer, Berlin, 1995, \doi{10.1007/978-3-642-66282-9}.
-\bibitem{KLS10} R.~Koekoek, P.~A. Lesky and R.~F. Swarttouw, \emph{Hypergeometric Orthogonal Polynomials and Their $q$-Analogues}, Springer, Berlin, 2010, \doi{10.1007/978-3-642-05014-5}.
-\bibitem{Li26} Y.~Li, P\'olya's conjecture for the Neumann eigenvalues on Euclidean balls, preprint, 2026, arXiv:2607.25958.
-\bibitem{Pol61} G.~P\'olya, On the eigenvalues of vibrating membranes, \emph{Proc. London Math. Soc. (3)} \textbf{11} (1961), 419--433, \doi{10.1112/plms/s3-11.1.419}.
-\bibitem{Spe26} R.~Speciel, The Bessel and Basel problems, preprint, 2026, arXiv:2612.31902.
-\bibitem{SS13} F.~\v{S}tampach and P.~\v{S}\v{t}ov\'\i\v{c}ek, The characteristic function for Jacobi matrices with applications, \emph{Linear Algebra Appl.} \textbf{438} (2013), 4130--4155, \doi{10.1016/j.laa.2013.01.021}.
-\bibitem{TW26} Q.~Tang and Z.~Wang, Strict Neumann P\'olya inequality for simply connected planar Lipschitz domains, preprint, 2026, arXiv:2612.14211.
-\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain: the method, with a worked example}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
-\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026, \doi{10.5281/zenodo.24150837}.
-\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
-\end{thebibliography}
-
-\clearpage
-\section*{Table of notation}\label{sec:notation}
-\addcontentsline{toc}{section}{Table of notation}
+\appendix
+\section{Table of notation}\label{sec:notation}
 
 Each entry gives the symbol, its meaning, the section where it is used, and the place where it is defined.
 
@@ -501,6 +503,38 @@ $w_n(s)$, $\tau_j$ & logarithmic derivative of the radial solution for $k=-n$; m
 $F_j(z)$, $\rho_j$ & function which decides the upper end of the range, and its minimum & 3 & \at{F}\\
 $h_k$, $V_k$ & radial operators and potentials & 3 & \at{hk}\\
 $q_\nu$, $\lambda_k(\nu)$ & radial form and its eigenvalues & 4 & \at{q}\\
+$\psi_x$, $H$, $\lambda$ & state on the sites of the array, its form and an eigenvalue & 5 & \at{array}\\
+$b$, $\theta_{xy}$ & flux per plaquette and phase on a bond & 5 & \at{array}\\
+$\Omega$, $\omega$, $\deg(x)$ & base frequency, coupling rate and number of neighbours & 5 & \at{array}\\
+$E_j$, $n_{\mathrm s}$ & level $j$ of the square lattice and number of sites & 5 & \at{array}\\
 \end{longtable}
+
+\begin{thebibliography}{99}
+\bibitem{Bau26} M.~Baur, Exact eigenvalue counts for the disk, preprint, 2026, arXiv:2611.38739.
+\bibitem{DS26} G.~Dai and Y.~Sun, P\'olya's conjecture for Neumann eigenvalues of annuli, preprint, 2026, arXiv:2610.05146.
+\bibitem{DH93} M.~Dauge and B.~Helffer, Eigenvalues variation. I. Neumann problem for Sturm--Liouville operators, \emph{J. Differential Equations} \textbf{104} (1993), 243--262, \doi{10.1006/jdeq.1993.1071}.
+\bibitem{DLMF} F.~W.~J. Olver, A.~B. Olde Daalhuis, D.~W. Lozier, B.~I. Schneider, R.~F. Boisvert, C.~W. Clark, B.~R. Miller, B.~V. Saunders, H.~S. Cohl and M.~A. McClain (eds.), \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}, accessed December 2026.
+\bibitem{FLPS23} N.~Filonov, M.~Levitin, I.~Polterovich and D.~A. Sher, P\'olya's conjecture for Euclidean balls, \emph{Invent. Math.} \textbf{234} (2023), 129--169, \doi{10.1007/s00222-023-01198-1}.
+\bibitem{FLPS26} N.~Filonov, M.~Levitin, I.~Polterovich and D.~A. Sher, P\'olya's conjecture for higher-dimensional Neumann balls, preprint, 2026, arXiv:2607.29305.
+\bibitem{FFGKS25} S.~Fournais, R.~L. Frank, M.~Goffeng, A.~Kachmar and M.~Sundqvist, Counting negative eigenvalues for the magnetic Pauli operator, \emph{Duke Math. J.} \textbf{174} (2025), 313--353, \doi{10.1215/00127094-2024-0029}.
+\bibitem{FLW09} R.~L. Frank, M.~Loss and T.~Weidl, P\'olya's conjecture in the presence of a constant magnetic field, \emph{J. Eur. Math. Soc.} \textbf{11} (2009), 1365--1383, \doi{10.4171/JEMS/184}.
+\bibitem{HMF13} M.~Hafezi, S.~Mittal, J.~Fan, A.~Migdall and J.~M. Taylor, Imaging topological edge states in silicon photonics, \emph{Nat. Photonics} \textbf{7} (2013), 1001--1005, \doi{10.1038/nphoton.2013.274}.
+\bibitem{HJLW26} X.~He, R.~Jiang, F.~Lin and Z.~Wang, New qualitative and quantitative estimates for Neumann eigenvalues toward P\'olya's conjecture, preprint, 2026, arXiv:2610.19455.
+\bibitem{Ivr80} V.~Ja. Ivrii, Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator on manifolds with boundary, \emph{Funct. Anal. Appl.} \textbf{14} (1980), 98--106, \doi{10.1007/BF01086550}.
+\bibitem{Kat95} T.~Kato, \emph{Perturbation Theory for Linear Operators}, Classics in Mathematics, Springer, Berlin, 1995, \doi{10.1007/978-3-642-66282-9}.
+\bibitem{KLS10} R.~Koekoek, P.~A. Lesky and R.~F. Swarttouw, \emph{Hypergeometric Orthogonal Polynomials and Their $q$-Analogues}, Springer, Berlin, 2010, \doi{10.1007/978-3-642-05014-5}.
+\bibitem{Li26} Y.~Li, P\'olya's conjecture for the Neumann eigenvalues on Euclidean balls, preprint, 2026, arXiv:2607.25958.
+\bibitem{MGS95} V.~V. Moshchalkov, L.~Gielen, C.~Strunk, R.~Jonckheere, X.~Qiu, C.~Van Haesendonck and Y.~Bruynseraede, Effect of sample topology on the critical fields of mesoscopic superconductors, \emph{Nature} \textbf{373} (1995), 319--322, \doi{10.1038/373319a0}.
+\bibitem{Owe18} C.~Owens, A.~LaChapelle, B.~Saxberg, B.~M. Anderson, R.~Ma, J.~Simon and D.~I. Schuster, Quarter-flux Hofstadter lattice in a qubit-compatible microwave cavity array, \emph{Phys. Rev. A} \textbf{97} (2018), 013818, \doi{10.1103/PhysRevA.97.013818}.
+\bibitem{Pol61} G.~P\'olya, On the eigenvalues of vibrating membranes, \emph{Proc. London Math. Soc. (3)} \textbf{11} (1961), 419--433, \doi{10.1112/plms/s3-11.1.419}.
+\bibitem{RB90} R.~Rammal and J.~Bellissard, An algebraic semi-classical approach to Bloch electrons in a magnetic field, \emph{J. Physique} \textbf{51} (1990), 1803--1830.
+\bibitem{Rou17} P.~Roushan, C.~Neill, A.~Megrant et al., Chiral ground-state currents of interacting photons in a synthetic magnetic field, \emph{Nat. Phys.} \textbf{13} (2017), 146--151, \doi{10.1038/nphys3930}.
+\bibitem{Spe26} R.~Speciel, The Bessel and Basel problems, preprint, 2026, arXiv:2612.31902.
+\bibitem{SS13} F.~\v{S}tampach and P.~\v{S}\v{t}ov\'\i\v{c}ek, The characteristic function for Jacobi matrices with applications, \emph{Linear Algebra Appl.} \textbf{438} (2013), 4130--4155, \doi{10.1016/j.laa.2013.01.021}.
+\bibitem{TW26} Q.~Tang and Z.~Wang, Strict Neumann P\'olya inequality for simply connected planar Lipschitz domains, preprint, 2026, arXiv:2612.14211.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain: the method, with a worked example}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026, \doi{10.5281/zenodo.24150837}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
 
 \end{document}

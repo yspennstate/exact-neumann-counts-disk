@@ -13,7 +13,7 @@ the magnetic counts with a computation for an array of resonators.
 
 The Neumann case h = 0 is Theorem 1.1 of M. Baur, *Exact eigenvalue counts for the disk II: Neumann
 boundary conditions* (arXiv:2612.37513), which also proves the Neumann formulas for balls and for the
-magnetic disk. These were conjectured in his *Exact eigenvalue counts for the disk* (arXiv:2611.38739).
+magnetic disk. These were conjectured in his *Exact eigenvalue counts for the disk* (arXiv:2611.38739, version 1).
 What the paper adds is the case of a nonzero Robin coefficient h, and the range of h in which the magnetic
 formula holds.
 

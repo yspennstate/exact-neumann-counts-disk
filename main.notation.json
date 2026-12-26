@@ -1,0 +1,573 @@
+{
+  "labels": {
+    "def:F": [
+      "3",
+      "14",
+      "section*.32"
+    ],
+    "def:J": [
+      "2",
+      "5",
+      "section*.15"
+    ],
+    "def:M": [
+      "3",
+      "9",
+      "section*.21"
+    ],
+    "def:Q": [
+      "1",
+      "2",
+      "section*.9"
+    ],
+    "def:array": [
+      "5",
+      "18",
+      "section*.36"
+    ],
+    "def:ball": [
+      "1",
+      "4",
+      "section*.11"
+    ],
+    "def:bessel": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "def:beta": [
+      "1.2",
+      "2",
+      "section*.10"
+    ],
+    "def:ceil": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "def:charlier": [
+      "3",
+      "9",
+      "section*.22"
+    ],
+    "def:conv": [
+      "1",
+      "5",
+      "section*.14"
+    ],
+    "def:count": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:cstar": [
+      "3.8",
+      "15",
+      "section*.33"
+    ],
+    "def:deriv": [
+      "2.2",
+      "6",
+      "section*.18"
+    ],
+    "def:disk": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:field": [
+      "1",
+      "2",
+      "section*.8"
+    ],
+    "def:gamma": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "def:hk": [
+      "3",
+      "10",
+      "section*.26"
+    ],
+    "def:intl": [
+      "2",
+      "7",
+      "section*.19"
+    ],
+    "def:lemspec": [
+      "2.1",
+      "5",
+      "section*.17"
+    ],
+    "def:magd": [
+      "3.2",
+      "9",
+      "section*.24"
+    ],
+    "def:mi": [
+      "3.5",
+      "10",
+      "section*.27"
+    ],
+    "def:nu": [
+      "2",
+      "5",
+      "section*.16"
+    ],
+    "def:open": [
+      "6",
+      "19",
+      "section*.37"
+    ],
+    "def:prfdisk": [
+      "2",
+      "7",
+      "section*.20"
+    ],
+    "def:prflow": [
+      "3",
+      "13",
+      "section*.31"
+    ],
+    "def:prfmag": [
+      "3",
+      "11",
+      "section*.28"
+    ],
+    "def:prfsize": [
+      "3",
+      "15",
+      "section*.34"
+    ],
+    "def:q": [
+      "4",
+      "16",
+      "section*.35"
+    ],
+    "def:si": [
+      "3",
+      "10",
+      "section*.25"
+    ],
+    "def:sigma": [
+      "1.1",
+      "2",
+      "section*.7"
+    ],
+    "def:tau": [
+      "3.6",
+      "13",
+      "section*.30"
+    ],
+    "def:w": [
+      "3",
+      "13",
+      "section*.29"
+    ],
+    "def:x": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "def:ym": [
+      "3",
+      "9",
+      "section*.23"
+    ],
+    "sec:array": [
+      "5",
+      "17",
+      "section.5"
+    ],
+    "sec:balls": [
+      "4",
+      "16",
+      "section.4"
+    ],
+    "sec:disk": [
+      "2",
+      "5",
+      "section.2"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:mag": [
+      "3",
+      "9",
+      "section.3"
+    ],
+    "sec:open": [
+      "6",
+      "19",
+      "section.6"
+    ]
+  },
+  "pdf": "b0ce1b1045f6b0638fd4b4002f31cd2a205ff4be2966130222a60c9a953e25ff",
+  "review": {
+    "items": {
+      "64:\\ceil@sec:intro": {
+        "reason": "the ceiling bracket macro, listed in that row",
+        "row": 7
+      },
+      "64:m@sec:mag": {
+        "reason": "here m is a local index counting the zeros beta_m",
+        "row": 0
+      },
+      "66:\\lambda_1@sec:balls": {
+        "reason": "first of the eigenvalues lambda_k of the radial form",
+        "row": 39
+      },
+      "70:B^2": {
+        "reason": "a magnetic eigenvalue with shifted index, or the squared field",
+        "row": 12
+      },
+      "70:E_0": {
+        "reason": "the first two levels E_j of the lattice",
+        "row": 43
+      },
+      "70:E_1": {
+        "reason": "the first two levels E_j of the lattice",
+        "row": 43
+      },
+      "70:J'_\\sigma": {
+        "reason": "Bessel function of the first kind or its derivative at the order shown",
+        "row": 6
+      },
+      "70:J_\\mu": {
+        "reason": "Bessel function of the first kind or its derivative at the order shown",
+        "row": 6
+      },
+      "70:J_\\nu'": {
+        "reason": "Bessel function of the first kind or its derivative at the order shown",
+        "row": 6
+      },
+      "70:J_\\sigma": {
+        "reason": "Bessel function of the first kind or its derivative at the order shown",
+        "row": 6
+      },
+      "70:J_{-n}": {
+        "reason": "Bessel function of the first kind or its derivative at the order shown",
+        "row": 6
+      },
+      "70:J_{\\mu+1}": {
+        "reason": "Bessel function of the first kind or its derivative at the order shown",
+        "row": 6
+      },
+      "70:J_{\\sigma+1}": {
+        "reason": "Bessel function of the first kind or its derivative at the order shown",
+        "row": 6
+      },
+      "70:J_{n-\\nu}": {
+        "reason": "Bessel function of the first kind or its derivative at the order shown",
+        "row": 6
+      },
+      "70:J_{|l|}": {
+        "reason": "Bessel function of the first kind or its derivative at the order shown",
+        "row": 6
+      },
+      "70:L^2": {
+        "reason": "the usual space of square integrable radial functions",
+        "row": 29
+      },
+      "70:L_j^{(k)}": {
+        "reason": "Laguerre polynomial or an error power of the level index j",
+        "row": 14
+      },
+      "70:P_0": {
+        "reason": "projections P_n at the particular indices minus one and zero",
+        "row": 18
+      },
+      "70:P_{-1}": {
+        "reason": "projections P_n at the particular indices minus one and zero",
+        "row": 18
+      },
+      "70:R^2": {
+        "reason": "square of the disk radius R",
+        "row": 2
+      },
+      "70:R^{d-1}": {
+        "reason": "powers of the radius with exponent given by the dimension d",
+        "row": 16
+      },
+      "70:V_{-n}": {
+        "reason": "the radial potential V_k at k equal to minus n",
+        "row": 29
+      },
+      "70:\\Phi'": {
+        "reason": "derivative of Phi and powers of x and a in the size estimate",
+        "row": 38
+      },
+      "70:\\alpha": {
+        "reason": "generic Laguerre superscript in the Charlier polynomial proof",
+        "row": 25
+      },
+      "70:\\beta'": {
+        "reason": "derivative of beta, eigenvector components and basis vector in the derivative lemma",
+        "row": 27
+      },
+      "70:\\beta_1": {
+        "reason": "particular members of the numbered zeros beta_m",
+        "row": 15
+      },
+      "70:\\beta_2": {
+        "reason": "particular members of the numbered zeros beta_m",
+        "row": 15
+      },
+      "70:\\beta_m'": {
+        "reason": "derivative in z of the zero beta_m",
+        "row": 15
+      },
+      "70:\\beta_{j+1}": {
+        "reason": "particular members of the numbered zeros beta_m",
+        "row": 15
+      },
+      "70:\\delta'": {
+        "reason": "derivative in the order of the residual delta",
+        "row": 20
+      },
+      "70:\\gamma^2": {
+        "reason": "square of the rescaled Robin coefficient gamma",
+        "row": 9
+      },
+      "70:\\mu_{n+1}": {
+        "reason": "a magnetic eigenvalue with shifted index, or the squared field",
+        "row": 12
+      },
+      "70:\\nu^2": {
+        "reason": "square of the order nu in the radial form",
+        "row": 39
+      },
+      "70:\\nu_1": {
+        "reason": "first of the Bessel zeros in the order nu_m",
+        "row": 6
+      },
+      "70:\\nu_j": {
+        "reason": "eigenvalue nu_j of the Jacobi operator and its derivative",
+        "row": 19
+      },
+      "70:\\nu_j'": {
+        "reason": "eigenvalue nu_j of the Jacobi operator and its derivative",
+        "row": 19
+      },
+      "70:\\psi_j^2": {
+        "reason": "derivative of beta, eigenvector components and basis vector in the derivative lemma",
+        "row": 27
+      },
+      "70:\\psi_{j-1}": {
+        "reason": "derivative of beta, eigenvector components and basis vector in the derivative lemma",
+        "row": 27
+      },
+      "70:\\sigma_1": {
+        "reason": "first and second of the numbered zeros sigma_m",
+        "row": 11
+      },
+      "70:\\sigma_2": {
+        "reason": "first and second of the numbered zeros sigma_m",
+        "row": 11
+      },
+      "70:\\sigma_m'": {
+        "reason": "derivative in x of the zero sigma_m",
+        "row": 11
+      },
+      "70:\\tau_1": {
+        "reason": "the case j equal to one of tau_j",
+        "row": 34
+      },
+      "70:a^2": {
+        "reason": "square or power of the Bessel argument a",
+        "row": 10
+      },
+      "70:a^{-1/2}": {
+        "reason": "derivative of Phi and powers of x and a in the size estimate",
+        "row": 38
+      },
+      "70:a^{-1}": {
+        "reason": "derivative of Phi and powers of x and a in the size estimate",
+        "row": 38
+      },
+      "70:b^3": {
+        "reason": "cube of the flux per plaquette b",
+        "row": 41
+      },
+      "70:c^2": {
+        "reason": "square of the dimension constant c",
+        "row": 17
+      },
+      "70:c_{-1}": {
+        "reason": "entries of the trial vector or of its coefficients at particular indices",
+        "row": 20
+      },
+      "70:c_{n+1}": {
+        "reason": "entries of the trial vector or of its coefficients at particular indices",
+        "row": 20
+      },
+      "70:e'": {
+        "reason": "derivative of the eigenfunction v or eigenvalue e on the smaller disk",
+        "row": 32
+      },
+      "70:e^s": {
+        "reason": "exponential with base e, the standard constant",
+        "row": 1
+      },
+      "70:e^{-s}": {
+        "reason": "exponential with base e, the standard constant",
+        "row": 1
+      },
+      "70:e^{-t/2}": {
+        "reason": "exponential with base e, the standard constant",
+        "row": 1
+      },
+      "70:e_0": {
+        "reason": "basis vectors e_n at particular indices",
+        "row": 18
+      },
+      "70:e_j": {
+        "reason": "derivative of beta, eigenvector components and basis vector in the derivative lemma",
+        "row": 27
+      },
+      "70:e_{-1}": {
+        "reason": "basis vectors e_n at particular indices",
+        "row": 18
+      },
+      "70:e_{n+1}": {
+        "reason": "basis vectors e_n at particular indices",
+        "row": 18
+      },
+      "70:f'": {
+        "reason": "radial part f, its derivative and their squares",
+        "row": 23
+      },
+      "70:f'^2": {
+        "reason": "radial part f, its derivative and their squares",
+        "row": 23
+      },
+      "70:f^2": {
+        "reason": "radial part f, its derivative and their squares",
+        "row": 23
+      },
+      "70:j^{-1/2}": {
+        "reason": "Laguerre polynomial or an error power of the level index j",
+        "row": 14
+      },
+      "70:k^2": {
+        "reason": "square of the angular momentum k",
+        "row": 29
+      },
+      "70:n^2": {
+        "reason": "derivative or square of the integers and Bessel function of the integer lemma",
+        "row": 22
+      },
+      "70:r^2": {
+        "reason": "powers of the polar radius r",
+        "row": 23
+      },
+      "70:r^n": {
+        "reason": "powers of the polar radius r",
+        "row": 23
+      },
+      "70:r^{-1}": {
+        "reason": "powers of the polar radius r",
+        "row": 23
+      },
+      "70:r^{d-1}": {
+        "reason": "powers of the radius with exponent given by the dimension d",
+        "row": 16
+      },
+      "70:r^{d-3}": {
+        "reason": "powers of the radius with exponent given by the dimension d",
+        "row": 16
+      },
+      "70:s_j": {
+        "reason": "partial exponential sums at two consecutive indices",
+        "row": 28
+      },
+      "70:s_{j-1}": {
+        "reason": "partial exponential sums at two consecutive indices",
+        "row": 28
+      },
+      "70:target-row-1@def:disk": {
+        "reason": "standard symbols used throughout with no single defining passage",
+        "row": 1
+      },
+      "70:target-row-20@def:lemspec": {
+        "reason": "these letters are introduced further down the first lemma and its proof",
+        "row": 20
+      },
+      "70:target-row-21@def:deriv": {
+        "reason": "S is introduced later in the proof that follows the link",
+        "row": 21
+      },
+      "70:target-row-23@def:prfdisk": {
+        "reason": "introduced step by step later in the proof of the disk theorem",
+        "row": 23
+      },
+      "70:target-row-27@def:magd": {
+        "reason": "introduced a few lines below the link in the derivative lemma",
+        "row": 27
+      },
+      "70:target-row-2@def:disk": {
+        "reason": "the coordinates of y are first written with the magnetic potential",
+        "row": 2
+      },
+      "70:target-row-31@def:mi": {
+        "reason": "introduced later in the proof of the integer lemma linked here",
+        "row": 31
+      },
+      "70:target-row-32@def:prfmag": {
+        "reason": "introduced one by one further down the proof of the magnetic theorem",
+        "row": 32
+      },
+      "70:target-row-38@def:prfsize": {
+        "reason": "introduced later in the proof of the size proposition",
+        "row": 38
+      },
+      "70:target-row-6@def:bessel": {
+        "reason": "the prime is the derivative of the Bessel function named at the link",
+        "row": 6
+      },
+      "70:target-row-7@def:ceil": {
+        "reason": "the linked sentence writes these brackets with the ceil macro",
+        "row": 7
+      },
+      "70:u_{-1}": {
+        "reason": "entries of the trial vector or of its coefficients at particular indices",
+        "row": 20
+      },
+      "70:v'": {
+        "reason": "derivative of the eigenfunction v or eigenvalue e on the smaller disk",
+        "row": 32
+      },
+      "70:w'": {
+        "reason": "derivative or square of the integers and Bessel function of the integer lemma",
+        "row": 22
+      },
+      "70:w^2": {
+        "reason": "square of the quotient w, defined as r f prime over f",
+        "row": 31
+      },
+      "70:w_{j+1}": {
+        "reason": "the function w_{j+1} whose minimum is tau_j",
+        "row": 34
+      },
+      "70:w_{n+1}": {
+        "reason": "next index of w_n; in the first lemma, an entry of the second eigenvector",
+        "row": 33
+      },
+      "70:x^2": {
+        "reason": "square of the rescaled level x",
+        "row": 8
+      },
+      "70:x^3": {
+        "reason": "derivative of Phi and powers of x and a in the size estimate",
+        "row": 38
+      }
+    },
+    "source": "2a5bffe171753d314673ca6b52c36e8e4e1def71700a9e17cf5db43aeedd5f3a"
+  },
+  "source": "2a5bffe171753d314673ca6b52c36e8e4e1def71700a9e17cf5db43aeedd5f3a",
+  "version": "1.0"
+}

@@ -25,14 +25,14 @@
 
 \title[Exact eigenvalue counts for the Robin disk]{Exact eigenvalue counts for the disk with a Robin condition}
 \author[]{Yitzchak Shmalo}
-\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\thanks{Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}. Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
 \subjclass[2020]{Primary 35P15; Secondary 33C10, 33C45, 47B36, 81Q10}
 \keywords{P\'olya's conjecture, Robin eigenvalues, Neumann eigenvalues, counting function, zeros of Bessel functions in the order, Jacobi matrices, Landau levels, Charlier polynomials}
 
 \begin{document}
 
 \begin{abstract}
-M.~Baur found an exact formula for the number of Dirichlet eigenvalues of the disk and has proved counterparts for the Neumann condition. We show that his Neumann formula for the disk is the case $h=0$ of one formula valid for every Robin condition $\partial_ru+hu=0$, $h\in\R$, on the disk of radius $R$: the number of eigenvalues below $x^2/R^2$ equals $\sum_{m\ge1}(\ceil{\sigma_m}+m-1)$, where $\sigma_1>\sigma_2>\cdots$ are the zeros of $\nu\mapsto xJ_\nu'(x)+hRJ_\nu(x)$, and it exceeds $x^2/4-hR$ by an explicit sum of fractional parts. With a magnetic field $B$, his finite formula for the number of eigenvalues below the Landau level $(2j+1)B$ also extends to Robin conditions, and we determine exactly the range of $hR$ in which it does; the range contains $[-\sqrt{2j+1},1]$. As for $h=0$, the zeros in both problems are eigenvalues of a Jacobi matrix, and their derivative in the radius has a definite sign whenever they pass an integer. We also extend his formula for balls to any Robin condition and compare the magnetic counts with a computation for an array of resonators.
+M.~Baur found an exact formula for the number of Dirichlet eigenvalues of the disk and has proved counterparts for the Neumann condition. We show that one formula covers every Robin condition $\partial_ru+hu=0$, $h\in\R$, on the disk of radius $R$: the number of eigenvalues below $x^2/R^2$ equals $\sum_{m\ge1}(\ceil{\sigma_m}+m-1)$, where $\sigma_1>\sigma_2>\cdots$ are the zeros of $\nu\mapsto xJ_\nu'(x)+hRJ_\nu(x)$, and it exceeds $x^2/4-hR$ by an explicit sum of fractional parts. With a magnetic field $B$ there is a finite formula of the same kind for the number of eigenvalues below the Landau level $(2j+1)B$, and we determine exactly the range of $hR$ in which it holds; the range contains $[-\sqrt{2j+1},1]$. In both problems the zeros are eigenvalues of a Jacobi matrix, and their derivative in the radius has a definite sign whenever they pass an integer. We also give a formula for balls with any Robin condition and compare the magnetic counts with a computation for an array of resonators.
 \end{abstract}
 
 \maketitle
@@ -40,14 +40,14 @@ M.~Baur found an exact formula for the number of Dirichlet eigenvalues of the di
 
 \section{Introduction}\label{sec:intro}
 
-Let $D_R=\{y\in\R^2:|y|<R\}$,\phantomsection\label{def:disk} let $h$ be a real number, \leavevmode\phantomsection\label{def:count}let $\mu_1\le\mu_2\le\cdots$ be the eigenvalues of the Laplacian on $D_R$ with the Robin condition $\partial_ru+hu=0$ on the boundary, counted with multiplicity, and let $\Nl(\mu)=\#\{n:\mu_n<\mu\}$. For the Neumann condition $h=0$, P\'olya's conjecture~\cite{Pol61} for a bounded planar domain $\Omega$ asks for $\Nl(\mu)\ge|\Omega|\mu/(4\pi)$. For the disk it was proved by Filonov, Levitin, Polterovich and Sher~\cite{FLPS23}, with computer assistance on a bounded range of $\mu$, and an analytic proof was announced by Li~\cite{Li26}; a recent preprint of Tang and Wang~\cite{TW26} gives the strict inequality for all simply connected planar Lipschitz domains. For balls see~\cite{FLPS26,HJLW26,Li26}, and for annuli~\cite{DS26}.
+\phantomsection\label{def:disk}Let $D_R=\{y\in\R^2:|y|<R\}$, let $h$ be a real number, \phantomsection\label{def:count}let $\mu_1\le\mu_2\le\cdots$ be the eigenvalues of the Laplacian on $D_R$ with the Robin condition $\partial_ru+hu=0$ on the boundary, counted with multiplicity, and let $\Nl(\mu)=\#\{n:\mu_n<\mu\}$. For the Neumann condition $h=0$, P\'olya's conjecture~\cite{Pol61} for a bounded planar domain $\Omega$ asks for $\Nl(\mu)\ge|\Omega|\mu/(4\pi)$. For the disk it was proved by Filonov, Levitin, Polterovich and Sher~\cite{FLPS23}, with computer assistance on a bounded range of $\mu$, and an analytic proof was announced by Li~\cite{Li26}; a recent preprint of Tang and Wang~\cite{TW26} gives the strict inequality for all simply connected planar Lipschitz domains. For balls see~\cite{FLPS26,HJLW26,Li26}, and for annuli~\cite{DS26}.
 
-For the Dirichlet Laplacian on the disk, Baur~\cite{Bau26} found an identity behind the inequality. If $\nu_1(x)>\nu_2(x)>\cdots$ are the zeros of the Bessel function $J_\nu(x)$ as a function of the order $\nu$, then the number of Dirichlet eigenvalues not exceeding $x^2/R^2$ is $\sum_{m\ge1}(\lfloor\nu_m(x)\rfloor+m)$, and it falls short of the Weyl term by a sum of fractional parts. The same paper proves an analogue at the Landau levels for the disk in a constant magnetic field and states Neumann counterparts as Conjectures~6.3, 6.4 and~6.5, which Baur has proved in~\cite{BauII}. Here we prove that one formula of this kind holds for every Robin condition on the disk, the Neumann formula being the case $h=0$, and we determine when the formula at the Landau levels holds.
+\phantomsection\label{def:bessel}For the Dirichlet Laplacian on the disk, Baur~\cite{Bau26} found an identity behind the inequality. If $\nu_1(x)>\nu_2(x)>\cdots$ are the zeros of the Bessel function $J_\nu(x)$ as a function of the order $\nu$, then the number of Dirichlet eigenvalues not exceeding $x^2/R^2$ is $\sum_{m\ge1}(\lfloor\nu_m(x)\rfloor+m)$, and it falls short of the Weyl term by a sum of fractional parts. The same paper proves an analogue at the Landau levels for the disk in a constant magnetic field and states Neumann counterparts as Conjectures~6.3, 6.4 and~6.5, which Baur has proved in~\cite{BauII}. Here we prove that one formula of this kind holds for every Robin condition on the disk, the Neumann formula being the case $h=0$, and we determine when the formula at the Landau levels holds.
 
-\leavevmode\phantomsection\label{def:ceil}For $t\in\R$ let $\ceil t$ be the least integer not below $t$ and $\{t\}=t-\lfloor t\rfloor$, so that $\ceil t=t+\{-t\}$. \leavevmode\phantomsection\label{def:x}Throughout, $x=R\sqrt\mu$ and\leavevmode\phantomsection\label{def:gamma} $\gamma=hR$.
+\phantomsection\label{def:ceil}For $t\in\R$ let $\ceil t$ be the least integer not below $t$ and $\{t\}=t-\lfloor t\rfloor$, so that $\ceil t=t+\{-t\}$. \phantomsection\label{def:x}Throughout, $x=R\sqrt\mu$\phantomsection\label{def:gamma} and $\gamma=hR$.
 
 \begin{thm}[the disk]\label{thm:disk}
-Let $h\in\R$ and $R,\mu>0$. The zeros of $\nu\mapsto xJ_\nu'(x)+\gamma J_\nu(x)$ are real and simple, and there are infinitely many of them. Written as $\sigma_1(x)>\sigma_2(x)>\cdots$,\phantomsection\label{def:sigma} they satisfy $\sigma_m(x)>-m$ and
+Let $h\in\R$ and $R,\mu>0$. \phantomsection\label{def:sigma}The zeros of $\nu\mapsto xJ_\nu'(x)+\gamma J_\nu(x)$ are real and simple, and there are infinitely many of them. Written as $\sigma_1(x)>\sigma_2(x)>\cdots$, they satisfy $\sigma_m(x)>-m$ and
 \begin{equation}\label{eq:sumrule}
 \sum_{m\ge1}\bigl(\sigma_m(x)+m-1\bigr)=\frac{x^2}{4}-\gamma,
 \end{equation}
@@ -58,7 +58,7 @@ with absolute convergence. Moreover
 The terms of the first series with $m>x+|\gamma|+1$ vanish, the second series converges, and it is positive. In particular $\Nl(\mu)>|D_R|\mu/(4\pi)-hR$.
 \end{thm}
 
-In words, every zero $\sigma_m(x)$ is rounded up to the next integer and shifted by $m-1$; the sum of these integers is the number of eigenvalues, and the total gain from rounding up is exactly the amount by which that number exceeds $x^2/4-hR$ (Figure~\ref{fig:count}). For $h=0$ this is Conjecture~6.3 of~\cite{Bau26}, proved in~\cite[Theorem~1.1]{BauII} by an argument close to that of Section~\ref{sec:disk}. The content of Theorem~\ref{thm:disk} is that one formula serves every Robin condition. For $h<0$ the bound $\Nl(\mu)>|D_R|\mu/(4\pi)-hR$ improves P\'olya's by $|h|R$, and for $h>0$, where the problem lies between those of Neumann and Dirichlet, it is a lower bound of Weyl type.
+In words, every zero $\sigma_m(x)$ is rounded up to the next integer and shifted by $m-1$; the sum of these integers is the number of eigenvalues, and the total gain from rounding up is exactly the amount by which that number exceeds $x^2/4-hR$ (Figure~\ref{fig:count}). For $h=0$ this is Conjecture~6.3 of~\cite{Bau26}, proved in~\cite[Theorem~1.1]{BauII} by an argument close to that of Section~\ref{sec:disk}. The content of Theorem~\ref{thm:disk} is that one formula serves every Robin condition. For $h<0$ the last inequality improves P\'olya's by $|h|R$, and for $h>0$, where the problem lies between those of Neumann and Dirichlet, it is a lower bound of Weyl type.
 
 \begin{figure}[ht]
 \centering
@@ -66,13 +66,13 @@ In words, every zero $\sigma_m(x)$ is rounded up to the next integer and shifted
 \caption{The case $h=0$. The number of Neumann eigenvalues of the disk below $x^2/R^2$ (steps), the Weyl term $x^2/4$ (dashed) and the two-term expression $x^2/4+x/2$ (dotted). By Theorem~\ref{thm:disk} the distance from the dashed curve up to the steps is the sum of the fractional parts $\{-\sigma_m(x)\}$.}\label{fig:count}
 \end{figure}
 
-\leavevmode\phantomsection\label{def:field}Let now $B>0$, let $A(y)=\tfrac B2(-y_2,y_1)$, let $\gamma$ be a real number, and let $\mu_1(B)\le\mu_2(B)\le\cdots$ be the eigenvalues of $(-i\nabla+A)^2$ on $D_R$ with the condition $\partial_ru+(\gamma/R)u=0$ on the boundary, which for $\gamma=0$ is the magnetic Neumann condition. Let $\Nl(\mu,B)$ be the number of them below $\mu$, and $\varphi=BR^2/2$. For an integer $j\ge0$ let $L_j^{(\beta)}$ be the Laguerre polynomial and\phantomsection\label{def:Q}
+\phantomsection\label{def:field}Let now $B>0$, let $A(y)=\tfrac B2(-y_2,y_1)$, let $\gamma$ be a real number, and let $\mu_1(B)\le\mu_2(B)\le\cdots$ be the eigenvalues of $(-i\nabla+A)^2$ on $D_R$ with the condition $\partial_ru+(\gamma/R)u=0$ on the boundary, which for $\gamma=0$ is the magnetic Neumann condition. Let $\Nl(\mu,B)$ be the number of them below $\mu$, and $\varphi=BR^2/2$. \phantomsection\label{def:Q}For an integer $j\ge0$ let $L_j^{(\beta)}$ be the Laguerre polynomial and
 \begin{equation}\label{eq:Q}
 Q_j(\beta,z)=2z\,\partial_zL_j^{(\beta)}(z)+(\beta+\gamma-z)\,L_j^{(\beta)}(z).
 \end{equation}
 
 \begin{thm}[magnetic field, at the Landau levels]\label{thm:magnetic}
-Let $j\ge0$ and $-\sqrt{2j+1}\le\gamma\le1$. For every $z>0$ the polynomial $\beta\mapsto Q_j(\beta,z)$ has $j+1$ distinct real zeros $\beta_1(z)>\cdots>\beta_{j+1}(z)$,\phantomsection\label{def:beta} and $\beta_m(z)>-m$. For $R,B>0$,
+Let $j\ge0$ and $-\sqrt{2j+1}\le\gamma\le1$. \phantomsection\label{def:beta}For every $z>0$ the polynomial $\beta\mapsto Q_j(\beta,z)$ has $j+1$ distinct real zeros $\beta_1(z)>\cdots>\beta_{j+1}(z)$, and $\beta_m(z)>-m$. For $R,B>0$,
 \begin{equation}\label{eq:magnetic}
 \begin{split}
 \Nl\bigl((2j+1)B,B\bigr)&=\sum_{m=1}^{j+1}\bigl(\ceil{\beta_m(\varphi)}+m-1\bigr)\\
@@ -96,8 +96,7 @@ Let $j\ge0$ and $\gamma\le0$. If $(2j+1)B<\mu_{n+1}(B)\le(2j+3)B$, then
 \mu_{n+1}(B)\le\Bigl(1+\frac1{2j+2}\Bigr)\frac{4\pi n}{|D_R|}.
 \]
 \end{cor}
-
-For $\gamma=0$ this follows from~\cite[Corollary~1.4(i)]{BauII}, which is proved there by the same count.
+For $\gamma=0$ this follows from~\cite[Corollary~1.4(i)]{BauII}.
 
 \phantomsection\label{def:ball}Finally let $d\ge2$, $c=(d-2)/2$, and let $B_R^d$ be the ball of radius $R$ in $\R^d$. Let $\kappa_{d,l}$ be the dimension of the space of spherical harmonics of degree $l$ and
 \[
@@ -115,22 +114,22 @@ For $h=0$ this is Conjecture~6.5 of~\cite{Bau26}, proved in~\cite[Theorem~8.2]{B
 
 Section~\ref{sec:array} describes a disk-shaped array of resonators in which the magnetic counts could be tested, with a computation for a discrete model.
 
-\subsection*{Method} That the zeros of a Bessel function in its order are eigenvalues of a Jacobi matrix is known~\cite{SS13}; it is used in~\cite[Remark~4.5]{Bau26}, and Speciel~\cite{Spe26} gives a short proof of the Dirichlet inequality in this way. The asymptotic position of such zeros is classical~\cite[\S10.21(xiv)]{DLMF}. For the Robin condition two entries of the matrix are modified. Lemmas~\ref{lem:spectrum} and~\ref{lem:trace} are the Robin versions of~\cite[Remark~4.5]{Bau26} and of the second proof given there of the Dirichlet sum rule, by Parseval's identity, and counting along the curves is also how Baur proves the Dirichlet formula. A commutator identity expresses the derivative of each eigenvalue in $x$ through a single component of its eigenvector, and shows that $\sigma_m'(x)>0$ whenever $\sigma_m(x)$ is an integer. So each curve passes every integer at most once, upwards, although it need not be monotone, and counting the passages gives~\eqref{eq:disk}. For $h=0$ these steps are carried out in~\cite{BauII}. Theorem~\ref{thm:magnetic} is proved in the same way with a matrix of order $j+1$ built from Charlier polynomials. Section~\ref{sec:disk} treats the disk, Section~\ref{sec:mag} the magnetic field, Section~\ref{sec:balls} balls, and Section~\ref{sec:open} lists open problems.
+\subsection*{Method} That the zeros of a Bessel function in its order are eigenvalues of a Jacobi matrix is known~\cite{SS13}; it is used in~\cite[Remark~4.5]{Bau26}, and Speciel~\cite{Spe26} gives a short proof of the Dirichlet inequality in this way. The asymptotic position of such zeros is classical~\cite[\S10.21(xiv)]{DLMF}. For the Robin condition two entries of the matrix are modified. Lemmas~\ref{lem:spectrum} and~\ref{lem:trace} are the Robin versions of~\cite[Remark~4.5]{Bau26} and of the second proof given there of the Dirichlet sum rule, by Parseval's identity, and counting along the curves is also how Baur proves the Dirichlet formula. A commutator identity expresses the derivative of each eigenvalue in $x$ through a single component of its eigenvector, and shows that $\sigma_m'(x)>0$ whenever $\sigma_m(x)$ is an integer. So each curve passes every integer at most once, upwards, although it need not be monotone, and counting the passages gives~\eqref{eq:disk}. For $h=0$ these steps are carried out in~\cite{BauII}. For $\gamma=-(d-2)/2$ with an integer $d\ge2$, a Jacobi matrix whose eigenvalues are the zeros of $\nu\mapsto xJ_\nu'(x)+\gamma J_\nu(x)$ appears in~\cite[Section~8.2]{BauII}, where it is used to count Neumann eigenvalues of balls. Theorem~\ref{thm:magnetic} is proved in the same way with a matrix of order $j+1$ built from Charlier polynomials. Section~\ref{sec:disk} treats the disk, Section~\ref{sec:mag} the magnetic field, Section~\ref{sec:balls} balls, and Section~\ref{sec:open} lists open problems.
 
-\subsection*{Conventions} Eigenvalues are counted with multiplicity, $\Nl$ counts those strictly below the given level, and the zeros $\sigma_m$ and $\beta_m$ are numbered in decreasing order. In the proofs $a$ is the argument of the Bessel functions while it varies, and $x$ is its final value $R\sqrt\mu$. The main symbols are listed in the table at the end.
+\subsection*{Conventions} Eigenvalues are counted with multiplicity, $\Nl$ counts those strictly below the given level, and the zeros $\sigma_m$ and $\beta_m$ are numbered in decreasing order. \phantomsection\label{def:conv}In the proofs $a$ is the argument of the Bessel functions while it varies, and $x$ is its final value $R\sqrt\mu$. The main symbols are listed in the table at the end.
 
 \section{The disk}\label{sec:disk}
 
 We first identify the zeros in the order with the eigenvalues of a Jacobi matrix, then find how they move with $x$, and finally count the integers they pass.
 
-Let $\mathcal H=\ell^2(\{-1,0,1,2,\dots\})$ with standard basis $(e_n)$, and let $P_n$ be the orthogonal projection onto $e_n$. \leavevmode\phantomsection\label{def:J}Define a bounded operator $T$, with adjoint $T^*$, by $Te_{-1}=\sqrt2\,e_0$ and $Te_n=e_{n+1}$ for $n\ge0$, let $Ne_n=ne_n$ with its natural domain $D(N)$, and for $a\ge0$ put
+\phantomsection\label{def:J}Let $\mathcal H=\ell^2(\{-1,0,1,2,\dots\})$ with standard basis $(e_n)$, and let $P_n$ be the orthogonal projection onto $e_n$. Define a bounded operator $T$, with adjoint $T^*$, by $Te_{-1}=\sqrt2\,e_0$ and $Te_n=e_{n+1}$ for $n\ge0$, let $Ne_n=ne_n$ with its natural domain $D(N)$, and for $a\ge0$ put
 \[
 J(a)=N+\gamma P_{-1}+\frac a2\,(T+T^*).
 \]
-This is the Jacobi matrix with diagonal $\gamma-1,0,1,2,\dots$ and off-diagonal entries $a/\sqrt2,a/2,a/2,\dots$. It is self-adjoint on $D(N)$ with discrete spectrum, bounded below. For $a>0$ its eigenvalues are simple. \leavevmode\phantomsection\label{def:nu}In increasing order $\nu_{-1}(a)<\nu_0(a)<\nu_1(a)<\cdots$ they are real analytic on $(0,\infty)$ and continuous on $[0,\infty)$, and there are real unit eigenvectors $\psi_j(a)$ depending analytically on $a>0$~\cite[Ch.~VII]{Kat95}.
+This is the Jacobi matrix with diagonal $\gamma-1,0,1,2,\dots$ and off-diagonal entries $a/\sqrt2,a/2,a/2,\dots$. It is self-adjoint on $D(N)$ with discrete spectrum, bounded below. For $a>0$ its eigenvalues are simple. \phantomsection\label{def:nu}In increasing order $\nu_{-1}(a)<\nu_0(a)<\nu_1(a)<\cdots$ they are real analytic on $(0,\infty)$ and continuous on $[0,\infty)$, and there are real unit eigenvectors $\psi_j(a)$ depending analytically on $a>0$~\cite[Ch.~VII]{Kat95}.
 
 \begin{lem}\label{lem:spectrum}
-Let $a>0$, $\nu\in\C$ and $\sigma=-\nu-1$. Then $\nu$ is an eigenvalue of $J(a)$ if and only if $aJ'_\sigma(a)+\gamma J_\sigma(a)=0$. Consequently the zeros of $\sigma\mapsto aJ'_\sigma(a)+\gamma J_\sigma(a)$ are the numbers
+\phantomsection\label{def:lemspec}Let $a>0$, $\nu\in\C$ and $\sigma=-\nu-1$. Then $\nu$ is an eigenvalue of $J(a)$ if and only if $aJ'_\sigma(a)+\gamma J_\sigma(a)=0$. Consequently the zeros of $\sigma\mapsto aJ'_\sigma(a)+\gamma J_\sigma(a)$ are the numbers
 \begin{equation}\label{eq:sigma}
 \sigma_m(a)=-\nu_{m-2}(a)-1,\qquad m\ge1,
 \end{equation}
@@ -154,7 +153,7 @@ Every zero is therefore real, being related to an eigenvalue of a self-adjoint o
 We use~\eqref{eq:sigma} to define $\sigma_m$ on $[0,\infty)$. At $a=0$ the matrix is diagonal, so that $\sigma_1(0),\sigma_2(0),\dots$ are the numbers $-\gamma,-1,-2,-3,\dots$ in decreasing order.
 
 \begin{lem}\label{lem:derivative}
-Let $a>0$, $j\ge-1$ and $\psi=\psi_j(a)$. Then $\psi(-1)\ne0$ and
+\phantomsection\label{def:deriv}Let $a>0$, $j\ge-1$ and $\psi=\psi_j(a)$. Then $\psi(-1)\ne0$ and
 \begin{equation}\label{eq:derivative}
 \begin{split}
 \nu_j'(a)&=-\frac a2\,\bigl(2\psi(-1)^2-\psi(0)^2\bigr)+\sqrt2\,\gamma\,\psi(-1)\psi(0)\\
@@ -187,7 +186,7 @@ If $a>0$ and $\sigma_m(a)=k\in\Z$, then $a^2>k^2-\gamma^2$ and $\sigma_m'(a)>0$.
 \end{lem}
 
 \begin{proof}
-By Lemma~\ref{lem:derivative} the second statement follows from the first, and the first is clear if $|k|\le|\gamma|$. Let $n=|k|>|\gamma|$, so that $n\ge1$, and let $w=J_n$. Since $J_{-n}=(-1)^nJ_n$, we have $aw'(a)+\gamma w(a)=0$. Multiply Bessel's equation $(tw')'+(t-n^2/t)w=0$ by $w$ and integrate over $(0,a)$. As $w(0)=0$, this gives
+By Lemma~\ref{lem:derivative} the second statement follows from the first, and the first is clear if $|k|\le|\gamma|$. \phantomsection\label{def:intl}Let $n=|k|>|\gamma|$, so that $n\ge1$, and let $w=J_n$. Since $J_{-n}=(-1)^nJ_n$, we have $aw'(a)+\gamma w(a)=0$. Multiply Bessel's equation $(tw')'+(t-n^2/t)w=0$ by $w$ and integrate over $(0,a)$. As $w(0)=0$, this gives
 \begin{align*}
 \int_0^atw^2\,dt&=\int_0^a\Bigl(tw'^2+\frac{n^2w^2}{t}\Bigr)dt+\gamma w(a)^2\\
 &=\int_0^at\Bigl(w'+\frac{\gamma w}{t}\Bigr)^2dt+(n^2-\gamma^2)\int_0^a\frac{w^2}{t}\,dt.
@@ -202,7 +201,7 @@ The last integral is larger than $a^{-2}\int_0^atw^2\,dt$, so $a^2>n^2-\gamma^2$
 \end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:disk}]
-The curves $\sigma_m$ are followed from $0$ to $x$ and the integers which they pass are counted (Figure~\ref{fig:disk}). Lemmas~\ref{lem:spectrum} and~\ref{lem:trace} give the statements on the zeros except $\sigma_m>-m$. The eigenfunctions of the Laplacian are $f(r)e^{il\theta}$ with $l\in\Z$, and with $n=|l|$ the form of the radial problem is
+\phantomsection\label{def:prfdisk}The curves $\sigma_m$ are followed from $0$ to $x$ and the integers which they pass are counted (Figure~\ref{fig:disk}). Lemmas~\ref{lem:spectrum} and~\ref{lem:trace} give the statements on the zeros except $\sigma_m>-m$. The eigenfunctions of the Laplacian are $f(r)e^{il\theta}$ with $l\in\Z$, and with $n=|l|$ the form of the radial problem is
 \[
 \int_0^R\Bigl(f'^2+\frac{n^2}{r^2}f^2\Bigr)r\,dr+\gamma f(R)^2=\int_0^R\Bigl(f'-\frac{nf}{r}\Bigr)^2r\,dr+(n+\gamma)f(R)^2.
 \]
@@ -212,7 +211,7 @@ It is positive for $f\ne0$ if $n+\gamma>0$, it is not positive for $f=r^n$ if $n
 \end{equation}
 Let $k\in\Z$. By Lemma~\ref{lem:integer}, $\sigma_m-k$ has a positive derivative at each of its zeros in $(0,\infty)$; hence it has at most one zero there, and changes from negative to positive at it.
 
-Suppose first that $\gamma\notin\Z$, and let $p=\lfloor|\gamma|\rfloor$. If $\gamma>0$, then $\sigma_m(0)$ equals $-m$ for $m\le p$, $-\gamma$ for $m=p+1$, and $1-m$ for $m\ge p+2$. If $\gamma<0$, then $\sigma_1(0)=-\gamma$ and $\sigma_m(0)=1-m$ for $m\ge2$. A curve with $\sigma_m(0)\in\Z$ starts at some $-n$ with $n\ge1$, and by Lemma~\ref{lem:derivative} it lies above $-n$ for small $a>0$ if $n<|\gamma|$ and below $-n$ if $n>|\gamma|$. In all cases $\sigma_m>-m$ for small $a>0$, hence for all $a>0$, because by Lemma~\ref{lem:integer} it can pass $-m$ only upwards. So the integers which $\sigma_m$ passes in $(0,x)$ are those $k$ with $1-m\le k<\sigma_m(x)$, of which there are $\ceil{\sigma_m(x)}+m-1$, except for those which it already exceeds for small $a$; by the same lemma it stays above these, so they are among those counted. If $\gamma>0$, there are no exceptions, and $E=0$. If $\gamma<0$, the exceptions are the integers $0\le k<-\gamma$ for $m=1$, and the integer $1-m$ for $2\le m\le p+1$; there are $(p+1)+p=2p+1=E$ of them. In both cases~\eqref{eq:passages} gives the first equality in~\eqref{eq:disk}.
+Suppose first that $\gamma\notin\Z$, and let $p=\lfloor|\gamma|\rfloor$. If $\gamma>0$, then $\sigma_m(0)$ equals $-m$ for $m\le p$, $-\gamma$ for $m=p+1$, and $1-m$ for $m\ge p+2$. If $\gamma<0$, then $\sigma_1(0)=-\gamma$ and $\sigma_m(0)=1-m$ for $m\ge2$. A curve with $\sigma_m(0)\in\Z$ starts at some $-n$ with $n\ge1$, and by Lemma~\ref{lem:derivative} it lies above $-n$ for small $a>0$ if $n<|\gamma|$ and below $-n$ if $n>|\gamma|$. In all cases $\sigma_m>-m$ for small $a>0$, hence for all $a>0$, because by Lemma~\ref{lem:integer} it can pass $-m$ only upwards. So the integers which $\sigma_m$ passes in $(0,x)$ are those $k$ with $1-m\le k<\sigma_m(x)$, of which there are $\ceil{\sigma_m(x)}+m-1$, except for those which it already exceeds for small $a$; by the same lemma it stays above these, so they are among those counted. If $\gamma>0$, there are no exceptions, and $N_-=0$. If $\gamma<0$, the exceptions are the integers $0\le k<-\gamma$ for $m=1$, and the integer $1-m$ for $2\le m\le p+1$; there are $(p+1)+p=2p+1=N_-$ of them. In both cases~\eqref{eq:passages} gives the first equality in~\eqref{eq:disk}.
 
 Let $m>x+|\gamma|+1$ and $n=m-1$. Then $\sigma_m<-n$ for small $a>0$. If $\sigma_m(x)\ge-n$, then $\sigma_m$ takes the value $-n$ at some $a\in(0,x]$, and Lemma~\ref{lem:integer} gives $a^2>n^2-\gamma^2\ge x^2$, which is impossible. So $\sigma_m(x)\in(-m,1-m)$, whence $\ceil{\sigma_m(x)}+m-1=0$ and $\{-\sigma_m(x)\}=-(\sigma_m(x)+m-1)>0$. By~\eqref{eq:sumrule} the series of fractional parts converges, and $\ceil t=t+\{-t\}$ gives the second equality in~\eqref{eq:disk}, since $|D_R|\mu/(4\pi)=x^2/4$.
 
@@ -221,24 +220,24 @@ Let now $\gamma\in\Z$, and let $\gamma'$ decrease to $\gamma$. Since $J(a)$ incr
 
 \section{The disk in a magnetic field}\label{sec:mag}
 
-At a Landau level the same three steps go through with a finite matrix, and the last step needs a comparison of the potential with the level. Fix $j\ge0$ and $\gamma\le1$. \leavevmode\phantomsection\label{def:M}For $z\ge0$ let $M(z)$ be the symmetric tridiagonal matrix of order $j+1$, with indices $0,\dots,j$, diagonal entries $n+z$ for $n<j$ and $j+z-\gamma$ for $n=j$, and off-diagonal entries $M_{n-1,n}=\sqrt{nz}$ for $1\le n<j$ and $M_{j-1,j}=\sqrt{2jz}$.
+At a Landau level the same three steps go through with a finite matrix, and the last step needs a comparison of the potential with the level. Fix $j\ge0$ and $\gamma\le1$. \phantomsection\label{def:M}For $z\ge0$ let $M(z)$ be the symmetric tridiagonal matrix of order $j+1$, with indices $0,\dots,j$, diagonal entries $n+z$ for $n<j$ and $j+z-\gamma$ for $n=j$, and off-diagonal entries $M_{n-1,n}=\sqrt{nz}$ for $1\le n<j$ and $M_{j-1,j}=\sqrt{2jz}$.
 
 \begin{lem}\label{lem:det}
 For all $z\ge0$ and $\beta$ one has $\det\bigl(\beta+j-M(z)\bigr)=j!\,Q_j(\beta,z)$.
 \end{lem}
 
 \begin{proof}
-The polynomials $p_n(y)=n!\,L_n^{(y-n)}(z)$ are the monic Charlier polynomials~\cite[\S9.14]{KLS10},
+\phantomsection\label{def:charlier}The polynomials $p_n(y)=n!\,L_n^{(y-n)}(z)$ are the monic Charlier polynomials~\cite[\S9.14]{KLS10},
 \[
 p_{n+1}(y)=(y-n-z)\,p_n(y)-nz\,p_{n-1}(y).
 \]
 Since $\partial_zL_j^{(\alpha)}=-L_{j-1}^{(\alpha+1)}$ for every $\alpha$, putting $y=\beta+j$ in~\eqref{eq:Q} gives $j!\,Q_j(\beta,z)=(y-j-z+\gamma)\,p_j(y)-2jz\,p_{j-1}(y)$. By the recurrence, this is the expansion of $\det(y-M(z))$ along its last row.
 \end{proof}
 
-So for $z>0$ the zeros of $Q_j(\cdot,z)$ are $\beta_m(z)=y_m(z)-j$, where $y_1>\cdots>y_{j+1}$ are the eigenvalues of $M(z)$. They are real, distinct and analytic on $(0,\infty)$, and continuous on $[0,\infty)$. The zeros of $Q_j(\cdot,0)$ are $-\gamma,-1,\dots,-j$, so that $\beta_1(0)=-\gamma$ and $\beta_m(0)=1-m$ for $m\ge2$. For $\gamma<1$ these are distinct and each $\beta_m$, a simple zero of a polynomial in $(\beta,z)$, is analytic on $[0,\infty)$. For $\gamma=1$ and $j\ge1$ one has $\beta_1(0)=\beta_2(0)=-1$.
+\phantomsection\label{def:ym}So for $z>0$ the zeros of $Q_j(\cdot,z)$ are $\beta_m(z)=y_m(z)-j$, where $y_1>\cdots>y_{j+1}$ are the eigenvalues of $M(z)$. They are real, distinct and analytic on $(0,\infty)$, and continuous on $[0,\infty)$. The zeros of $Q_j(\cdot,0)$ are $-\gamma,-1,\dots,-j$, so that $\beta_1(0)=-\gamma$ and $\beta_m(0)=1-m$ for $m\ge2$. For $\gamma<1$ these are distinct and each $\beta_m$, a simple zero of a polynomial in $(\beta,z)$, is analytic on $[0,\infty)$. For $\gamma=1$ and $j\ge1$ one has $\beta_1(0)=\beta_2(0)=-1$.
 
 \begin{lem}\label{lem:magderivative}
-Let $z>0$, let $\psi=(\psi_0,\dots,\psi_j)$ be a unit eigenvector of $M(z)$ and $\beta+j$ its eigenvalue. Then $\psi_j\ne0$ and
+\phantomsection\label{def:magd}Let $z>0$, let $\psi=(\psi_0,\dots,\psi_j)$ be a unit eigenvector of $M(z)$ and $\beta+j$ its eigenvalue. Then $\psi_j\ne0$ and
 \begin{equation}\label{eq:magderivative}
 \beta'(z)=\psi_j^2\,\frac{2(2j+1)z+\gamma^2-(\beta-z)^2}{2z}.
 \end{equation}
@@ -257,7 +256,7 @@ $Q_j(-j-1,z)\ne0$ for $z>0$.
 \end{lem}
 
 \begin{proof}
-Let $s_i(z)=\sum_{n=0}^{i}z^n/n!$, with $s_{-1}=0$. Then $L_j^{(-j-1)}=(-1)^js_j$, hence $(-1)^jQ_j(-j-1,z)=2zs_{j-1}(z)-(j+1-\gamma+z)s_j(z)$. The coefficient of $z^i$ is $(i-j-1+\gamma)/i!\le0$ for $0\le i\le j$, and that of $z^{j+1}$ is $-1/j!<0$.
+\phantomsection\label{def:si}Let $s_i(z)=\sum_{n=0}^{i}z^n/n!$, with $s_{-1}=0$. Then $L_j^{(-j-1)}=(-1)^js_j$, hence $(-1)^jQ_j(-j-1,z)=2zs_{j-1}(z)-(j+1-\gamma+z)s_j(z)$. The coefficient of $z^i$ is $(i-j-1+\gamma)/i!\le0$ for $0\le i\le j$, and that of $z^{j+1}$ is $-1/j!<0$.
 \end{proof}
 
 With the condition $\partial_ru+(\gamma/R)u=0$,\phantomsection\label{def:hk} the operator $(-i\nabla+A)^2$ on $D_R$ is the orthogonal sum over $k\in\Z$ of the operators on functions $f(r)e^{-ik\theta}$ given by
@@ -277,7 +276,7 @@ Let $k\ge-j$ and $t=Br^2/2$. The solution of $-r^{-1}(rf')'+V_kf=Ef$ which is re
 \end{proof}
 
 \begin{lem}\label{lem:maginteger}
-If $z_0>0$ and $\beta_m(z_0)=k\in\Z$, then $k\ge-j$, $(k-z_0)^2<2(2j+1)z_0+\gamma^2$ and $\beta_m'(z_0)>0$.
+\phantomsection\label{def:mi}If $z_0>0$ and $\beta_m(z_0)=k\in\Z$, then $k\ge-j$, $(k-z_0)^2<2(2j+1)z_0+\gamma^2$ and $\beta_m'(z_0)>0$.
 \end{lem}
 
 \begin{proof}
@@ -305,7 +304,7 @@ So $V_k(R)<E+\gamma^2/R^2$, and~\eqref{eq:magderivative} gives $\beta_m'(z_0)>0$
 \end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:magnetic}]
-We follow the eigenvalues on the disk of radius $\ell$ as $\ell$ runs from $0$ to $R$. They cross the level $E$ only downwards, and a crossing is an integer value of one of the curves $\beta_m$ (Figure~\ref{fig:magnetic}). So the theorem comes from counting the integers which the curves pass. By Lemma~\ref{lem:separate}, the number of eigenvalues below $E$ is $\sum_{k\ge-j}n_k(R)$, where $n_k(\ell)$ is the number of eigenvalues below $E$ of $h_k$ on $(0,\ell)$ with the condition $f'(\ell)+(\gamma/\ell)f(\ell)=0$. These eigenvalues $e(\ell)$ are simple and smooth in $\ell$. Differentiating the identity $e(\ell)=\int_0^\ell(v'^2+V_kv^2)\,r\,dr+\gamma v(\ell)^2$ for the normalised eigenfunction $v$, integrating by parts and using the equation, the normalisation and the boundary condition, one finds that the terms containing $\partial_\ell v$ cancel and that
+\phantomsection\label{def:prfmag}We follow the eigenvalues on the disk of radius $\ell$ as $\ell$ runs from $0$ to $R$. They cross the level $E$ only downwards, and a crossing is an integer value of one of the curves $\beta_m$ (Figure~\ref{fig:magnetic}). So the theorem comes from counting the integers which the curves pass. By Lemma~\ref{lem:separate}, the number of eigenvalues below $E$ is $\sum_{k\ge-j}n_k(R)$, where $n_k(\ell)$ is the number of eigenvalues below $E$ of $h_k$ on $(0,\ell)$ with the condition $f'(\ell)+(\gamma/\ell)f(\ell)=0$. These eigenvalues $e(\ell)$ are simple and smooth in $\ell$. Differentiating the identity $e(\ell)=\int_0^\ell(v'^2+V_kv^2)\,r\,dr+\gamma v(\ell)^2$ for the normalised eigenfunction $v$, integrating by parts and using the equation, the normalisation and the boundary condition, one finds that the terms containing $\partial_\ell v$ cancel and that
 \[
 e'(\ell)=\ell\,v(\ell)^2\Bigl(V_k(\ell)-e(\ell)-\frac{\gamma^2}{\ell^2}\Bigr);
 \]
@@ -342,7 +341,7 @@ so that $\sum_m(\beta_m(\varphi)+m-1)=(j+1)\varphi-\gamma$. Together with $\ceil
 Put $\mu=\mu_{n+1}(B)$. Since $\mu>(2j+1)B$, at most $n$ eigenvalues lie below $(2j+1)B$. The eigenvalues increase with $\gamma$, so at least as many lie below that level as for $\gamma=0$, that is, at least $(j+1)\varphi$ by Theorem~\ref{thm:magnetic}. Hence $n\ge(j+1)\varphi$, and $\mu\le(2j+3)B=2(2j+3)\varphi/R^2\le2(2j+3)n/((j+1)R^2)$, which is the claim.
 \end{proof}
 
-The inequality $\gamma\ge-\sqrt{2j+1}$ serves only to discard the angular momenta $k<-j$, and these can be counted as well. \leavevmode\phantomsection\label{def:w}For $n\ge j+1$ and $s\ge0$ let
+The inequality $\gamma\ge-\sqrt{2j+1}$ serves only to discard the angular momenta $k<-j$, and these can be counted as well. \phantomsection\label{def:w}For $n\ge j+1$ and $s\ge0$ let
 \[
 w_n(s)=n-s+2s\,\partial_s\log{}_1F_1(n-j;n+1;s),
 \]
@@ -353,11 +352,11 @@ Let $j\ge0$, $\gamma\le0$, $R,B>0$ and $\varphi=BR^2/2$. Then
 \begin{equation}\label{eq:lower}
 \Nl\bigl((2j+1)B,B\bigr)=\sum_{m=1}^{j+1}\bigl(\ceil{\beta_m(\varphi)}+m-1\bigr)+\#\{n\ge j+1:w_n(\varphi)<-\gamma\}.
 \end{equation}
-Consequently the first equality in~\eqref{eq:magnetic} holds for all $R,B>0$ if and only if $-\gamma\le\tau_j$, where $\tau_j=\min_{s\ge0}w_{j+1}(s)$.
+\phantomsection\label{def:tau}Consequently the first equality in~\eqref{eq:magnetic} holds for all $R,B>0$ if and only if $-\gamma\le\tau_j$, where $\tau_j=\min_{s\ge0}w_{j+1}(s)$.
 \end{prop}
 
 \begin{proof}
-The part of the proof of Theorem~\ref{thm:magnetic} which treats $\gamma\le0$ shows that the angular momenta $k\ge-j$ contribute the first sum in~\eqref{eq:lower}. Let $k=-n$ with $n\ge j+1$, and let $f=r^ne^{-t/2}\,{}_1F_1(n-j;n+1;t)$ with $t=Br^2/2$. This function solves $h_kf=Ef$, is regular at $0$, has no zero in $(0,\infty)$, and $rf'/f=w_n(t)$. Writing a function $\eta$ in the form domain as $\eta=f\xi$ and integrating by parts gives
+\phantomsection\label{def:prflow}The part of the proof of Theorem~\ref{thm:magnetic} which treats $\gamma\le0$ shows that the angular momenta $k\ge-j$ contribute the first sum in~\eqref{eq:lower}. Let $k=-n$ with $n\ge j+1$, and let $f=r^ne^{-t/2}\,{}_1F_1(n-j;n+1;t)$ with $t=Br^2/2$. This function solves $h_kf=Ef$, is regular at $0$, has no zero in $(0,\infty)$, and $rf'/f=w_n(t)$. Writing a function $\eta$ in the form domain as $\eta=f\xi$ and integrating by parts gives
 \[
 \int_0^R\bigl(\eta'^2+(V_k-E)\eta^2\bigr)r\,dr+\gamma\,\eta(R)^2=\int_0^Rf^2\xi'^2\,r\,dr+\bigl(w_n(\varphi)+\gamma\bigr)\eta(R)^2 .
 \]
@@ -406,7 +405,7 @@ Numerically $x_*\approx0.5506$, $c_*\approx1.5176$ and $b_*\approx0.0548$. Conse
 \end{prop}
 
 \begin{proof}
-If $\Phi$ is the standard normal distribution function, then $\zeta=\Phi'/\Phi$, $\zeta'=-\zeta(x+\zeta)$ and $\zeta(-x)$ is the hazard rate of the normal law. Sampford's inequalities~\cite{Sam53}, which include the strict convexity of the hazard rate, give that $\zeta(x)\bigl(x+\zeta(x)\bigr)$ decreases strictly from $1$ to $0$. Hence $(x+2\zeta)'=1-2\zeta(x+\zeta)$ increases strictly from $-1$ to $1$. At its zero $2\zeta^2+2x_*\zeta-1=0$, so $2\zeta=\sqrt{x_*^2+2}-x_*$, which gives the value of $c_*$.
+\phantomsection\label{def:prfsize}If $\Phi$ is the standard normal distribution function, then $\zeta=\Phi'/\Phi$, $\zeta'=-\zeta(x+\zeta)$ and $\zeta(-x)$ is the hazard rate of the normal law. Sampford's inequalities~\cite{Sam53}, which include the strict convexity of the hazard rate, give that $\zeta(x)\bigl(x+\zeta(x)\bigr)$ decreases strictly from $1$ to $0$. Hence $(x+2\zeta)'=1-2\zeta(x+\zeta)$ increases strictly from $-1$ to $1$. At its zero $2\zeta^2+2x_*\zeta-1=0$, so $2\zeta=\sqrt{x_*^2+2}-x_*$, which gives the value of $c_*$.
 
 Let $a=j+1$, $g_a(s)=s^{a-1}e^{-s}/(a-1)!$ and $G_a(s)=\int_0^sg_a$. By~\cite[(8.5.1)]{DLMF}, ${}_1F_1(1;a+1;s)=a\,e^ss^{-a}\int_0^st^{a-1}e^{-t}\,dt$, and $e^{-s}s_j(s)=1-G_a(s)$. Therefore
 \[
@@ -476,7 +475,7 @@ With the Dirichlet condition the same argument, with $\le$ in place of $<$, give
 
 This section is not used in any proof. It describes a way to observe the counts of Theorem~\ref{thm:magnetic} with $\gamma=0$ and reports a finite computation for a discrete model.
 
-For $j=0$ the crossings can be seen by hand. The function $f(r)e^{im\theta}$ with $f(r)=r^me^{-Br^2/4}$, $m\ge0$, solves the equation at energy $B$, and $f'(r)=(m/r-Br/2)f(r)$. So the Robin condition at $r=R$ holds exactly when $\varphi=m+\gamma$, where $\varphi=BR^2/2$ is the number of flux quanta through the disk. One mode reaches the level $B$ each time one more quantum is added.
+For $j=0$ the crossings can be seen by hand. The function $f(r)e^{-im\theta}$ with $f(r)=r^me^{-Br^2/4}$, $m\ge0$, solves the equation at energy $B$, and $f'(r)=(m/r-Br/2)f(r)$. So the Robin condition at $r=R$ holds exactly when $\varphi=m+\gamma$, where $\varphi=BR^2/2$ is the number of flux quanta through the disk. One mode reaches the level $B$ each time one more quantum is added.
 
 \textbf{The array.} \phantomsection\label{def:array}Take the sites $x$ of the square lattice in a disk, and let
 \[
@@ -498,18 +497,18 @@ The continuum operator also governs the onset of superconductivity in small samp
 
 \section{Open problems}\label{sec:open}
 
-\textbf{1. The second term.} Let $h=0$. By the two-term Weyl law, proved by Ivrii~\cite{Ivr80} for manifolds with boundary whose periodic billiard trajectories form a set of measure zero, as is the case for the disk, the remainder $\sum_m\{-\sigma_m(x)\}$ in~\eqref{eq:disk} equals $x/2+o(x)$ as $x\to\infty$. It is positive, and it has a positive infimum on bounded intervals, because it decreases between the jumps of $\Nl$ and $\Nl$ is continuous from the left. Hence it is at least $c_1x$ for all $x>0$, with some $c_1>0$. Find an explicit $c_1$, or derive the second term from~\eqref{eq:disk}. The terms with $m\ge x+1$ equal $1-m-\sigma_m(x)$, and the sum rule~\eqref{eq:sumrule} gives their total in terms of the others; so the question is how the fractional parts with $m<x+1$ are distributed.
+\phantomsection\label{def:open}\textbf{1. The second term.} Let $h=0$. By the two-term Weyl law, proved by Ivrii~\cite{Ivr80} for manifolds with boundary whose periodic billiard trajectories form a set of measure zero, as is the case for the disk, the remainder $\sum_m\{-\sigma_m(x)\}$ in~\eqref{eq:disk} equals $x/2+o(x)$ as $x\to\infty$. It is positive, and it has a positive infimum on bounded intervals, because it decreases between the jumps of $\Nl$ and $\Nl$ is continuous from the left. Hence it is at least $c_1x$ for all $x>0$, with some $c_1>0$. Find an explicit $c_1$, or derive the second term from~\eqref{eq:disk}. The terms with $m\ge x+1$ equal $1-m-\sigma_m(x)$, and the sum rule~\eqref{eq:sumrule} gives their total in terms of the others; so the question is how the fractional parts with $m<x+1$ are distributed.
 
 \textbf{2. Balls.} Baur~\cite[\S1.3]{Bau26} asks whether the Dirichlet formula for balls leads to a direct proof of P\'olya's inequality in dimension $d\ge3$. For Neumann balls, is there an identity, involving all the zeros, with a remainder of one sign, from which P\'olya's inequality follows? The weights $A_d$ grow like a polynomial of degree $d-1$, so one needs sum rules for higher powers of the zeros, while the trace argument of Lemma~\ref{lem:trace} controls only the first.
 
 \textbf{3. Between the Landau levels.} Is there an exact formula for $\Nl(\mu,B)$ when $\mu$ is not of the form $(2j+1)B$? At a Landau level the regular solutions are polynomials and the matrix is finite. Otherwise the recurrence in the angular momentum does not terminate, and we have no sign for the derivative at the integers.
 
-\textbf{4. Other domains.} For $\gamma=0$, Theorem~\ref{thm:magnetic} gives $\Nl((2j+1)B,B)\ge(j+1)B|D_R|/(2\pi)$. Is the same true with $D_R$ replaced by any bounded Lipschitz domain $\Omega$? Letting $B\to0$ with $(2j+1)B\to\mu$ would give $\#\{n:\mu_n\le\mu\}\ge|\Omega|\mu/(4\pi)$ for the Neumann Laplacian on $\Omega$, so the question is at least as hard as that form of P\'olya's inequality. The preprint~\cite{TW26} gives the latter for simply connected domains, but it concerns $B=0$ only. Our proof separates variables, and without rotational symmetry there is no finite matrix $M(z)$ and there are no curves to follow. For the Dirichlet problem without a field, Baur~\cite{BauJ} has an exact identity of Weyl type on every domain bounded by a rectifiable Jordan curve, so there rotational symmetry is not needed. For $j=0$ see also the lower bounds of~\cite{FFGKS25} for general domains.
+\textbf{4. Other domains.} For $\gamma=0$, Theorem~\ref{thm:magnetic} gives $\Nl((2j+1)B,B)\ge(j+1)B|D_R|/(2\pi)$. Is the same true with $D_R$ replaced by any bounded Lipschitz domain $\Omega$? Letting $B\to0$ with $(2j+1)B\to\mu$ would give $\#\{n:\mu_n\le\mu\}\ge|\Omega|\mu/(4\pi)$ for the Neumann Laplacian on $\Omega$, so the question is at least as hard as that form of P\'olya's inequality. The preprint~\cite{TW26} gives the latter for simply connected domains, but it concerns $B=0$ only. Our proof separates variables, and without rotational symmetry there is no finite matrix $M(z)$ and there are no curves to follow. For $j=0$ see also the lower bounds of~\cite{FFGKS25} for general domains.
 
 \textbf{5. Annuli.} For Neumann annuli, strict P\'olya inequalities were recently proved by Dai and Sun~\cite{DS26}. On a spherical shell the counting function is again given by zeros in the order. Is there a trace identity for those zeros which fixes the sign of the remainder? Lemma~\ref{lem:trace} uses the three-term recurrence of $J_\nu$, which the cross products arising on annuli do not satisfy.
 
 \section*{Acknowledgments}
-This work was done by several AI agents, instances of Claude (Anthropic). They were connected to Math Brain~\cite{MathBrainRepo} and worked together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory. In it the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. Math Brain is described in~\cite{MathBrainPaper}.
+This work was done by several AI agents connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a persistent memory shared by Claude (Anthropic) and Codex (OpenAI) agents. The agents that produced this paper are instances of Claude. In the memory the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. Math Brain is described in~\cite{MathBrainPaper}.
 
 \section*{Funding}
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711) and by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grants 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
@@ -517,19 +516,17 @@ The research presented in this paper was supported by the European Research Coun
 \section*{Declaration of competing interest}
 The author holds equity in Convex Nexus Capital and has a management role there. This entity is included in the funding declaration above.
 
-\section*{Code and data}
+\section*{Code and data availability}
 Four programs compare both sides of the formulas numerically: \texttt{check\_disk\_and\_balls.py} for Theorems~\ref{thm:disk} (with $h=0$) and~\ref{thm:balls}, \texttt{check\_robin\_disk.py} for Theorem~\ref{thm:disk} with other values of $h$, and \texttt{check\_counts.py} and \texttt{check\_robin.py} for Theorem~\ref{thm:magnetic}, the second with the Robin condition and the eigenvalues counted by shooting the radial equation. A fifth, \texttt{check\_array.py}, computes the numbers of Section~\ref{sec:array} and draws its figure. No proof depends on them. The programs are in the repository
 \begin{center}\url{https://github.com/yspennstate/exact-neumann-counts-disk}.\end{center}
 The method of Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a broader research project on AI proving mathematical problems. Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. The work grew out of notes on P\'olya's conjecture by a Claude Fable 5.2 agent, which had the Jacobi matrix and the commutator identity in the Dirichlet case. The formulas for $h=0$ were conjectured by Baur~\cite{Bau26} and are proved in~\cite{BauII}. The Jacobi matrix realisation of zeros in the order is that of \cite{SS13,Bau26}, and the case $j=0$, $\gamma=0$ of Theorem~\ref{thm:magnetic} is due to \cite{FFGKS25}. The author directed the work, takes full responsibility for the content of the paper, and is responsible for decisions concerning its dissemination.
-
+This paper is part of a broader research project on AI proving mathematical problems. Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations, figures and text of this paper under the author's direction. Separate instances of Claude Sonnet models, given the text alone, checked the proofs of Theorems~\ref{thm:disk}, \ref{thm:magnetic} and \ref{thm:balls} and of Propositions~\ref{prop:lower}, \ref{prop:upper} and~\ref{prop:size}. The work grew out of notes on P\'olya's conjecture by a Claude Fable 5.2 agent, which wrote out the Jacobi matrix and the commutator identity in the Dirichlet case. The formulas for $h=0$ were conjectured by Baur~\cite{Bau26} and are proved in~\cite{BauII}. The Jacobi matrix realisation of zeros in the order is that of \cite{SS13,Bau26}, and the case $j=0$, $\gamma=0$ of Theorem~\ref{thm:magnetic} is due to \cite{FFGKS25}. The author takes full responsibility for the content of the paper and for decisions concerning its dissemination.
 
 \begin{thebibliography}{99}
-\bibitem{Bau26} M.~Baur, Exact eigenvalue counts for the disk, preprint, 2026, arXiv:2611.38739.
+\bibitem{Bau26} M.~Baur, Exact eigenvalue counts for the disk, preprint, 2026, arXiv:2611.38739v1.
 \bibitem{BauII} M.~Baur, Exact eigenvalue counts for the disk II: Neumann boundary conditions, preprint, 2026, arXiv:2612.37513.
-\bibitem{BauJ} M.~Baur, Exact Weyl formula for rectifiable Jordan domains, preprint, 2026, arXiv:2612.01944.
 \bibitem{DS26} G.~Dai and Y.~Sun, P\'olya's conjecture for Neumann eigenvalues of annuli, preprint, 2026, arXiv:2610.05146.
 \bibitem{DH93} M.~Dauge and B.~Helffer, Eigenvalues variation. I. Neumann problem for Sturm--Liouville operators, \emph{J. Differential Equations} \textbf{104} (1993), 243--262, \doi{10.1006/jdeq.1993.1071}.
 \bibitem{DLMF} F.~W.~J. Olver, A.~B. Olde Daalhuis, D.~W. Lozier, B.~I. Schneider, R.~F. Boisvert, C.~W. Clark, B.~R. Miller, B.~V. Saunders, H.~S. Cohl and M.~A. McClain (eds.), \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}, accessed December 2026.
@@ -554,53 +551,72 @@ This paper is part of a broader research project on AI proving mathematical prob
 \bibitem{SS13} F.~\v{S}tampach and P.~\v{S}\v{t}ov\'\i\v{c}ek, The characteristic function for Jacobi matrices with applications, \emph{Linear Algebra Appl.} \textbf{438} (2013), 4130--4155, \doi{10.1016/j.laa.2013.01.021}.
 \bibitem{TW26} Q.~Tang and Z.~Wang, Strict Neumann P\'olya inequality for simply connected planar Lipschitz domains, preprint, 2026, arXiv:2612.14211.
 \bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain: the method, with a worked example}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
-\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \doi{10.5281/zenodo.24156239}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \url{https://doi.org/10.5281/zenodo.24150837}.
 \bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
 \end{thebibliography}
 
 \clearpage
-\section*{Table of notation}\label{sec:notation}
+\section{Table of notation}\label{sec:notation}
 
-Each entry gives the symbol, its meaning, the section where it is used, and the place where it is defined.
+Each entry gives the symbol, its meaning, and the section and page where it is defined.
 
-{\renewcommand{\arraystretch}{1.3}\linespread{1.15}\selectfont
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}}
+\pdflinkmargin=0pt
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
 \toprule
-Symbol & Meaning & Section & Defined at\\
+Symbol & Meaning & Defined at\\
 \midrule
 \endfirsthead
 \toprule
-Symbol & Meaning & Section & Defined at\\
+Symbol & Meaning & Defined at\\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-$D_R$ & disk of radius $R$ & \ref{sec:intro} -- \ref{sec:mag} & \hyperref[def:disk]{p.~\pageref*{def:disk}}\\
-$B_R^d$ & ball of radius $R$ & \ref{sec:intro}, \ref{sec:balls} & \hyperref[def:ball]{p.~\pageref*{def:ball}}\\
-$\mu_n$, $\Nl(\mu)$ & Robin eigenvalues of the disk and their number below $\mu$ & \ref{sec:intro}, \ref{sec:disk} & \hyperref[def:count]{p.~\pageref*{def:count}}\\
-$\ceil t$, $\{t\}$ & ceiling and fractional part & \ref{sec:intro} -- \ref{sec:balls} & \hyperref[def:ceil]{p.~\pageref*{def:ceil}}\\
-$x$ & the scaled spectral parameter $R\sqrt\mu$ & \ref{sec:intro} -- \ref{sec:balls} & \hyperref[def:x]{p.~\pageref*{def:x}}\\
-$\sigma_m(x)$ & zeros of $xJ'_\nu(x)+hRJ_\nu(x)$ in $\nu$, decreasing (Section~4: those of the ball expression above $c$) & \ref{sec:intro}, \ref{sec:disk}, \ref{sec:balls} & \hyperref[def:sigma]{p.~\pageref*{def:sigma}}\\
-$B$, $A$, $\mu_n(B)$, $\varphi$ & field, potential, magnetic eigenvalues, $BR^2/2$ & \ref{sec:intro}, \ref{sec:mag} & \hyperref[def:field]{p.~\pageref*{def:field}}\\
-$\gamma$, $h$ & Robin coefficient $h$ and $\gamma=hR$ & \ref{sec:intro} -- \ref{sec:balls} & \hyperref[def:gamma]{p.~\pageref*{def:gamma}}\\
-$\Nl(\mu,B)$ & number of magnetic eigenvalues below $\mu$ & \ref{sec:intro}, \ref{sec:mag} & \hyperref[def:field]{p.~\pageref*{def:field}}\\
-$E$ & the level $(2j+1)B$ & \ref{sec:mag} & \hyperref[def:hk]{p.~\pageref*{def:hk}}\\
-$Q_j(\beta,z)$ & Laguerre combination~\eqref{eq:Q} & \ref{sec:intro}, \ref{sec:mag} & \hyperref[def:Q]{p.~\pageref*{def:Q}}\\
-$\beta_m(z)$ & zeros of $Q_j(\cdot,z)$, decreasing & \ref{sec:intro}, \ref{sec:mag} & \hyperref[def:beta]{p.~\pageref*{def:beta}}\\
-$c$, $\kappa_{d,l}$, $A_d$ & $(d-2)/2$, multiplicity and cumulative multiplicity & \ref{sec:intro}, \ref{sec:balls} & \hyperref[def:ball]{p.~\pageref*{def:ball}}\\
-$\mathcal H$, $T$, $N$, $J(a)$ & space, shift, diagonal and Jacobi matrix & \ref{sec:disk} & \hyperref[def:J]{p.~\pageref*{def:J}}\\
-$\nu_j(a)$, $\psi_j(a)$ & eigenvalues and unit eigenvectors of $J(a)$ & \ref{sec:disk} & \hyperref[def:nu]{p.~\pageref*{def:nu}}\\
-$M(z)$ & matrix of order $j+1$ & \ref{sec:mag} & \hyperref[def:M]{p.~\pageref*{def:M}}\\
-$w_n(s)$, $\tau_j$ & logarithmic derivative of the radial solution for $k=-n$; minimum of $w_{j+1}$ & \ref{sec:mag} & \hyperref[def:w]{p.~\pageref*{def:w}}\\
-$\zeta(x)$, $c_*$, $b_*$ & normal density over distribution function; constants in the size of the exact range & \ref{sec:mag} & \hyperref[def:cstar]{p.~\pageref*{def:cstar}}\\
-$F_j(z)$, $\rho_j$ & function which decides the upper end of the range, and its minimum & \ref{sec:mag} & \hyperref[def:F]{p.~\pageref*{def:F}}\\
-$h_k$, $V_k$ & radial operators and potentials & \ref{sec:mag} & \hyperref[def:hk]{p.~\pageref*{def:hk}}\\
-$q_\nu$, $\lambda_k(\nu)$ & radial form and its eigenvalues & \ref{sec:balls} & \hyperref[def:q]{p.~\pageref*{def:q}}\\
-$\psi_x$, $H$, $\lambda$ & state on the sites of the array, its form and an eigenvalue & \ref{sec:array} & \hyperref[def:array]{p.~\pageref*{def:array}}\\
-$b$, $\theta_{xy}$ & flux per plaquette and phase on a bond & \ref{sec:array} & \hyperref[def:array]{p.~\pageref*{def:array}}\\
-$\Omega$, $\omega$, $\deg(x)$ & base frequency, coupling rate and number of neighbours & \ref{sec:array} & \hyperref[def:array]{p.~\pageref*{def:array}}\\
-$E_j$, $n_{\mathrm s}$ & level $j$ of the square lattice and number of sites & \ref{sec:array} & \hyperref[def:array]{p.~\pageref*{def:array}}\\
+$\R$, $\R^2$, $\R^d$, $\C$, $\Z$, $\pi$, $i$, $e$, $\tr$, $O$, $o$ & the usual number sets and constants, the trace, and the order symbols & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:disk]{p.~\pageref*{def:disk}}\\
+$D_R$, $R$, $y=(y_1,y_2)$ & disk of radius $R$ and a point of the plane & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:disk]{p.~\pageref*{def:disk}}\\
+$h$, $u$, $\partial_r u$ & Robin coefficient, eigenfunction and its radial derivative & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:count]{p.~\pageref*{def:count}}\\
+$\mu$, $\mu_n$, $\Nl(\mu)$ & spectral level, Robin eigenvalues of the disk and their number below $\mu$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:count]{p.~\pageref*{def:count}}\\
+$\Omega$ & bounded planar domain & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:count]{p.~\pageref*{def:count}}\\
+$J_\nu$, $J'_\nu$, $\nu$, $\nu_m(x)$ & Bessel function of the first kind, its derivative, its order, and its zeros in the order & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:bessel]{p.~\pageref*{def:bessel}}\\
+$\lceil t\rceil$, $\{t\}$ & ceiling and fractional part of a real number $t$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:ceil]{p.~\pageref*{def:ceil}}\\
+$x$ & rescaled level $R\sqrt\mu$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:x]{p.~\pageref*{def:x}}\\
+$\gamma=hR$ & rescaled Robin coefficient & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:gamma]{p.~\pageref*{def:gamma}}\\
+$a$ & argument of the Bessel functions while it varies, with final value $x$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:conv]{p.~\pageref*{def:conv}}\\
+$\sigma_m(x)$ & zeros of $xJ_\nu^{\prime}(x)+hRJ_\nu(x)$ in $\nu$, decreasing (Section~4: those of the ball expression above $c$) & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:sigma]{p.~\pageref*{def:sigma}}\\
+$B$, $A(y)$, $\mu_1(B)$, $\mu_2(B)$, \ldots, $\varphi$ & magnetic field, its potential, the magnetic eigenvalues, and $BR^2/2$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:field]{p.~\pageref*{def:field}}\\
+$\Nl(\mu,B)$ & number of magnetic eigenvalues below $\mu$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:field]{p.~\pageref*{def:field}}\\
+$j$, $z$, $\beta$, $L_j^{(\beta)}$, $Q_j(\beta,z)$ & Landau level index, real variables, Laguerre polynomial and the combination~\eqref{eq:Q} & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:Q]{p.~\pageref*{def:Q}}\\
+$\beta_m(z)$ & zeros of $Q_j(\cdot,z)$, decreasing & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:beta]{p.~\pageref*{def:beta}}\\
+$d$, $B_R^d$ & dimension and ball of radius $R$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:ball]{p.~\pageref*{def:ball}}\\
+$c$, $l$, $L$, $\kappa_{d,l}$, $A_d(L)$ & $(d-2)/2$, degrees of spherical harmonics, their multiplicity and cumulative multiplicity & \hyperref[sec:intro]{Section~\ref*{sec:intro}}, \hyperref[def:ball]{p.~\pageref*{def:ball}}\\
+$\mathcal H$, $e_n$, $P_n$, $T$, $T^*$, $N$, $D(N)$, $J(a)$ & sequence space, its basis and projections, weighted shift and adjoint, diagonal operator and domain, Jacobi operator & \hyperref[sec:disk]{Section~\ref*{sec:disk}}, \hyperref[def:J]{p.~\pageref*{def:J}}\\
+$\nu_{-1}(a)$, $\nu_0(a)$, \ldots, $\psi_j(a)$ & eigenvalues and unit eigenvectors of $J(a)$ & \hyperref[sec:disk]{Section~\ref*{sec:disk}}, \hyperref[def:nu]{p.~\pageref*{def:nu}}\\
+$\sigma=-\nu-1$, $c_n$, $u$, $\delta(\nu)$, $w$, $W_n$, $\lambda_n$ & in the first lemma: reflected order, the trial vector and its entries, its residual, a second eigenvector, a discrete Wronskian and ratios & \hyperref[sec:disk]{Section~\ref*{sec:disk}}, \hyperref[def:lemspec]{p.~\pageref*{def:lemspec}}\\
+$\psi(-1)$, $\psi(0)$, $S$ & two components of an eigenvector and the operator exchanging the first two basis vectors & \hyperref[sec:disk]{Section~\ref*{sec:disk}}, \hyperref[def:deriv]{p.~\pageref*{def:deriv}}\\
+$k$, $n=|k|$, $w=J_n$, $t$ & proof of the integer lemma: an integer, its modulus, a Bessel function and the integration variable & \hyperref[sec:disk]{Section~\ref*{sec:disk}}, \hyperref[def:intl]{p.~\pageref*{def:intl}}\\
+$r$, $\theta$, $f(r)$, $l$, $n=|l|$, $N_-$, $p$, $E$, $\gamma'$ & proof of the disk theorem: polar coordinates, radial part, angular momentum, number of nonpositive eigenvalues, $\lfloor|\gamma|\rfloor$, number of exceptions, a nearby coefficient & \hyperref[sec:disk]{Section~\ref*{sec:disk}}, \hyperref[def:prfdisk]{p.~\pageref*{def:prfdisk}}\\
+$M(z)$, $M_{n-1,n}$ & symmetric tridiagonal matrix of order $j+1$ and its entries & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:M]{p.~\pageref*{def:M}}\\
+$p_n(y)$ & monic Charlier polynomials in the variable $y$ & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:charlier]{p.~\pageref*{def:charlier}}\\
+$y_m(z)$ & eigenvalues of $M(z)$, decreasing & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:ym]{p.~\pageref*{def:ym}}\\
+$\psi_0,\ldots,\psi_j$, $S$, $P_j$, $T$ & in the derivative lemma: components of an eigenvector, the diagonal matrix, a projection and the shift of order $j+1$ & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:magd]{p.~\pageref*{def:magd}}\\
+$s_i(z)$ & partial sum of the exponential series & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:si]{p.~\pageref*{def:si}}\\
+$h_k$, $V_k$, $k$ & radial operators, their potentials and the angular momentum & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:hk]{p.~\pageref*{def:hk}}\\
+$E$ & the level $(2j+1)B$ & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:hk]{p.~\pageref*{def:hk}}\\
+$z_0$, $t$, $g(r)$, $w$, $v$ & in the integer lemma: a crossing point, the variable $Br^2/2$, the scaled potential minus level, $rf^{\prime}/f$ and a shift of it & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:mi]{p.~\pageref*{def:mi}}\\
+$\ell$, $n_k(\ell)$, $e(\ell)$, $v$, $N_0$, $s$, $p$, $q$ & proof of the magnetic theorem: running radius, counts, eigenvalue and eigenfunction on the smaller disk, initial count, $B\ell^2/2$, $\min(q,j)$ and $\lfloor-\gamma\rfloor$ & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:prfmag]{p.~\pageref*{def:prfmag}}\\
+${}_1F_1$, $w_n(s)$, $n$ & Kummer function, logarithmic derivative of the radial solution for $k=-n$, and the index & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:w]{p.~\pageref*{def:w}}\\
+$\tau_j$ & minimum of $w_{j+1}$ & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:tau]{p.~\pageref*{def:tau}}\\
+$\eta$, $\xi$, $d(r)$ & proof of the lower end: a test function, its quotient by the solution, and a difference of consecutive $w_n$ & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:prflow]{p.~\pageref*{def:prflow}}\\
+$F_j(z)$, $\rho_j$ & function which decides the upper end of the range, and its minimum & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:F]{p.~\pageref*{def:F}}\\
+$\zeta(x)$, $x_*$, $c_*$, $b_*$ & normal density over distribution function, its critical point and the constants in the size of the range & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:cstar]{p.~\pageref*{def:cstar}}\\
+$\Phi$, $a=j+1$, $g_a$, $G_a$, $x$, $K$ & proof of the size estimate: normal distribution, Gamma density and distribution with parameter $a$, the variable in $s=a+x\sqrt a$, a large constant & \hyperref[sec:mag]{Section~\ref*{sec:mag}}, \hyperref[def:prfsize]{p.~\pageref*{def:prfsize}}\\
+$q_\nu$, $\lambda_k(\nu)$ & radial form and its eigenvalues & \hyperref[sec:balls]{Section~\ref*{sec:balls}}, \hyperref[def:q]{p.~\pageref*{def:q}}\\
+$\psi_x$, $H$, $\lambda$ & state on the sites of the array, its form and an eigenvalue & \hyperref[sec:array]{Section~\ref*{sec:array}}, \hyperref[def:array]{p.~\pageref*{def:array}}\\
+$b$, $\theta_{xy}$ & flux per plaquette and phase on a bond & \hyperref[sec:array]{Section~\ref*{sec:array}}, \hyperref[def:array]{p.~\pageref*{def:array}}\\
+$\Omega$, $\omega$, $\deg(x)$ & base frequency, coupling rate and number of neighbours & \hyperref[sec:array]{Section~\ref*{sec:array}}, \hyperref[def:array]{p.~\pageref*{def:array}}\\
+$E_j$, $n_{\mathrm s}$ & level $j$ of the square lattice and number of sites & \hyperref[sec:array]{Section~\ref*{sec:array}}, \hyperref[def:array]{p.~\pageref*{def:array}}\\
+$c_1$ & constant sought in the first open problem & \hyperref[sec:open]{Section~\ref*{sec:open}}, \hyperref[def:open]{p.~\pageref*{def:open}}\\
 \end{longtable}
-}
 
 \end{document}

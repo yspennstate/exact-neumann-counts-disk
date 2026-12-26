@@ -2,7 +2,9 @@
 
 Yitzchak Shmalo
 
-The paper is `main.pdf`; its source is `main.tex` together with the four figure files `fig_*.tex`.
+The paper is `main.pdf`; its source is `main.tex` together with the figure files `fig_*.tex`.
+
+DOI: [10.5281/zenodo.25666776](https://doi.org/10.5281/zenodo.25666776)
 
 For the Laplacian on the disk of radius R with the Robin condition du/dr + h u = 0, with h any real number,
 the number of eigenvalues below x^2/R^2 is the sum over m of ceil(s_m) + m - 1, where s_1 > s_2 > ... are
